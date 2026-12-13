@@ -1,0 +1,55 @@
+# Crimson Compass Star Materials
+
+newmtl CrimsonStarMetallic
+Ka 0.1680 0.0100 0.0160
+Kd 0.8400 0.0500 0.0800
+Ks 0.8500 0.8500 0.8500
+Ke 0.2200 0.0100 0.0200
+Ns 150.0
+d 1.0000
+illum 2
+
+newmtl CyanEnergyRingBright
+Ka 0.0700 0.1600 0.2000
+Kd 0.3500 0.8000 1.0000
+Ks 0.8500 0.8500 0.8500
+Ke 0.2800 0.7800 1.0000
+Ns 160.0
+d 1.0000
+illum 2
+
+newmtl ElectricBlueHalo
+Ka 0.0240 0.1000 0.2000
+Kd 0.1200 0.5000 1.0000
+Ks 0.8500 0.8500 0.8500
+Ke 0.1000 0.4500 1.0000
+Ns 150.0
+d 0.7500
+illum 2
+
+newmtl EnergyOrbCore
+Ka 0.1900 0.1980 0.2000
+Kd 0.9500 0.9900 1.0000
+Ks 0.8500 0.8500 0.8500
+Ke 0.8500 0.9600 1.0000
+Ns 180.0
+d 1.0000
+illum 2
+
+newmtl EnergyOrbAura
+Ka 0.0500 0.1500 0.2000
+Kd 0.2500 0.7500 1.0000
+Ks 0.8500 0.8500 0.8500
+Ke 0.2500 0.7800 1.0000
+Ns 160.0
+d 0.3500
+illum 2
+
+newmtl OuterHUDTechArcs
+Ka 0.0280 0.1160 0.2000
+Kd 0.1400 0.5800 1.0000
+Ks 0.8500 0.8500 0.8500
+Ke 0.1200 0.5500 1.0000
+Ns 150.0
+d 0.8500
+illum 2

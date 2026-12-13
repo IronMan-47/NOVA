@@ -1,0 +1,35 @@
+---
+title: "Vision Analysis"
+description: "How N.O.V.A combines user-authorized screen capture, OCR, Windows UI Automation, Qwen3-VL 8B, and VisionAgent."
+section: "user-guide"
+order: 13
+status: "implemented"
+version: "Windows • v2.0"
+---
+
+Vision Analysis pairs N.O.V.A's desktop perception pipeline with `qwen3-vl:8b` (served locally via Ollama) and the `VisionAgent` specialist inside `MasterOrchestrator`.
+
+## Visual Processing Flow
+
+```text
+User-Authorized Screen Capture (Single-Use Token)
+    ↓
+Perception Engine (Windows OCR + UI Automation)
+    ↓
+VisionAgent / Vision Model (qwen3-vl:8b via Ollama)
+    ↓
+ResponseSynthesizer → ChatService Reply
+```
+
+## Prerequisites & Performance Characteristics
+
+1. Install Ollama on Windows and verify it is running (`ollama list`).
+2. Pull the vision model separately:
+
+```powershell
+ollama pull qwen3-vl:8b
+```
+
+3. **Hardware guidance:** `Qwen3-VL 8B` is computationally intensive on CPU and performs substantially better with a dedicated GPU.
+
+If `qwen3-vl:8b` fails to respond or times out, check [Vision model unavailable](/docs/troubleshooting/vision-model-unavailable).

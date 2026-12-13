@@ -1,0 +1,45 @@
+---
+title: "Connecting Ollama"
+description: "How N.O.V.A connects to your local Ollama runtime on 127.0.0.1:11434 for model discovery and inference."
+section: "getting-started"
+order: 5
+status: "approved"
+version: "Windows • v2.0"
+---
+
+N.O.V.A's **ModelManager** communicates with your local **Ollama** service on `127.0.0.1:11434` to discover installed models and route local inference requests.
+
+## 1. Confirm Ollama is Running on Windows
+
+Open PowerShell or Command Prompt and check that Ollama responds locally:
+
+```powershell
+ollama --version
+ollama list
+```
+
+If Ollama is running in the background (via the Windows system tray or `ollama serve`), `ollama list` returns your locally installed models without a connection error.
+
+If the Ollama service is not running, start it manually or launch the Ollama Windows app:
+
+```powershell
+ollama serve
+```
+
+## 2. Verify Model Availability
+
+Ensure your default text model is listed:
+
+```powershell
+ollama list
+```
+
+You should see `qwen3.5:4b` in the output once pulled.
+
+## 3. Select Your Model in N.O.V.A
+
+1. Open N.O.V.A on Windows.
+2. Complete the guided Ollama readiness check or open Model Manager controls.
+3. Verify that N.O.V.A sees your Ollama daemon and select `qwen3.5:4b` as your active text conversation model.
+
+If N.O.V.A reports a connection failure, check [Ollama connection errors](/docs/troubleshooting/ollama-connection-errors).

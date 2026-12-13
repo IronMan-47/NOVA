@@ -1,0 +1,238 @@
+:root,
+body.theme-gold,
+[data-theme='gold'] {
+  --theme-id: 'gold';
+  --theme-name: 'Gold Reactor';
+
+  /* Base Backgrounds - Dark Obsidian / Warm Carbon */
+  --bg-dark-void: #06080d;
+  --bg-dark-base: #0a0d14;
+  --bg-dark-surface: #0f1420;
+  --bg-dark-card: rgba(14, 18, 28, 0.78);
+  --bg-dark-input: rgba(18, 23, 36, 0.88);
+  --bg-glass-panel: rgba(11, 15, 24, 0.72);
+
+  /* Primary Accent - Luminous Gold / Warm Amber */
+  --accent-primary: #f59e0b;
+  --accent-primary-hover: #fbbf24;
+  --accent-primary-dim: rgba(245, 158, 11, 0.22);
+  --accent-primary-glow: rgba(245, 158, 11, 0.55);
+  --accent-primary-subtle: rgba(245, 158, 11, 0.08);
+
+  /* Secondary Accent - Cyan Energy Arcs */
+  --accent-secondary: #06b6d4;
+  --accent-secondary-glow: rgba(6, 182, 212, 0.5);
+  --accent-secondary-dim: rgba(6, 182, 212, 0.2);
+
+  /* Core Orb Gradients */
+  --orb-core-center: #fffbeb;
+  --orb-core-inner: #f59e0b;
+  --orb-core-outer: #d97706;
+  --orb-arc-highlight: #00f0ff;
+  --orb-particle-primary: #fbbf24;
+  --orb-particle-secondary: #06b6d4;
+
+  /* Typography */
+  --text-primary: #fef3c7;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  --text-highlight: #fde68a;
+
+  /* Borders & Glows */
+  --border-subtle: rgba(245, 158, 11, 0.16);
+  --border-bright: rgba(245, 158, 11, 0.45);
+  --border-glass: rgba(255, 255, 255, 0.09);
+  --border-arc: rgba(6, 182, 212, 0.35);
+
+  --glow-sm: 0 0 10px rgba(245, 158, 11, 0.35);
+  --glow-md: 0 0 22px rgba(245, 158, 11, 0.48);
+  --glow-lg: 0 0 38px rgba(245, 158, 11, 0.6);
+  --glow-arc: 0 0 16px rgba(6, 182, 212, 0.45);
+  --glow-card: 0 8px 32px 0 rgba(0, 0, 0, 0.55);
+
+  /* Backwards-compatibility aliases for existing stylesheets */
+  --accent-cyan: var(--accent-primary);
+  --accent-cyan-dim: var(--accent-primary-dim);
+  --accent-cyan-glow: var(--accent-primary-glow);
+  --glow-cyan-sm: var(--glow-sm);
+  --glow-cyan-md: var(--glow-md);
+  --glow-cyan-lg: var(--glow-lg);
+}
+
+body.theme-cyan,
+[data-theme='cyan'] {
+  --theme-id: 'cyan';
+  --theme-name: 'Arc Cyan';
+
+  --bg-dark-void: #030812;
+  --bg-dark-base: #060e1f;
+  --bg-dark-surface: #0a162e;
+  --bg-dark-card: rgba(8, 20, 42, 0.8);
+  --bg-dark-input: rgba(12, 26, 56, 0.88);
+  --bg-glass-panel: rgba(8, 18, 38, 0.75);
+
+  --accent-primary: #00f0ff;
+  --accent-primary-hover: #38bdf8;
+  --accent-primary-dim: rgba(0, 240, 255, 0.22);
+  --accent-primary-glow: rgba(0, 240, 255, 0.55);
+  --accent-primary-subtle: rgba(0, 240, 255, 0.08);
+
+  --accent-secondary: #3b82f6;
+  --accent-secondary-glow: rgba(59, 130, 246, 0.5);
+  --accent-secondary-dim: rgba(59, 130, 246, 0.2);
+
+  --orb-core-center: #ffffff;
+  --orb-core-inner: #00f0ff;
+  --orb-core-outer: #0077fe;
+  --orb-arc-highlight: #60a5fa;
+  --orb-particle-primary: #00f0ff;
+  --orb-particle-secondary: #38bdf8;
+
+  --text-primary: #e6f1ff;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-highlight: #38bdf8;
+
+  --border-subtle: rgba(0, 240, 255, 0.16);
+  --border-bright: rgba(0, 240, 255, 0.45);
+  --border-glass: rgba(255, 255, 255, 0.09);
+  --border-arc: rgba(59, 130, 246, 0.35);
+
+  --glow-sm: 0 0 10px rgba(0, 240, 255, 0.35);
+  --glow-md: 0 0 22px rgba(0, 240, 255, 0.48);
+  --glow-lg: 0 0 38px rgba(0, 240, 255, 0.6);
+  --glow-arc: 0 0 16px rgba(59, 130, 246, 0.45);
+  --glow-card: 0 8px 32px 0 rgba(0, 0, 0, 0.55);
+
+  --accent-cyan: var(--accent-primary);
+  --accent-cyan-dim: var(--accent-primary-dim);
+  --accent-cyan-glow: var(--accent-primary-glow);
+  --glow-cyan-sm: var(--glow-sm);
+  --glow-cyan-md: var(--glow-md);
+  --glow-cyan-lg: var(--glow-lg);
+}
+
+body.theme-violet,
+[data-theme='violet'] {
+  --theme-id: 'violet';
+  --theme-name: 'Violet Nebula';
+
+  --bg-dark-void: #080412;
+  --bg-dark-base: #0e071e;
+  --bg-dark-surface: #150c2b;
+  --bg-dark-card: rgba(20, 11, 38, 0.8);
+  --bg-dark-input: rgba(26, 15, 50, 0.88);
+  --bg-glass-panel: rgba(18, 10, 34, 0.75);
+
+  --accent-primary: #a855f7;
+  --accent-primary-hover: #c084fc;
+  --accent-primary-dim: rgba(168, 85, 247, 0.22);
+  --accent-primary-glow: rgba(168, 85, 247, 0.55);
+  --accent-primary-subtle: rgba(168, 85, 247, 0.08);
+
+  --accent-secondary: #ec4899;
+  --accent-secondary-glow: rgba(236, 72, 153, 0.5);
+  --accent-secondary-dim: rgba(236, 72, 153, 0.2);
+
+  --orb-core-center: #faf5ff;
+  --orb-core-inner: #a855f7;
+  --orb-core-outer: #7c3aed;
+  --orb-arc-highlight: #f472b6;
+  --orb-particle-primary: #c084fc;
+  --orb-particle-secondary: #ec4899;
+
+  --text-primary: #f5f3ff;
+  --text-secondary: #cbd5e1;
+  --text-muted: #7c6f93;
+  --text-highlight: #d8b4fe;
+
+  --border-subtle: rgba(168, 85, 247, 0.16);
+  --border-bright: rgba(168, 85, 247, 0.45);
+  --border-glass: rgba(255, 255, 255, 0.09);
+  --border-arc: rgba(236, 72, 153, 0.35);
+
+  --glow-sm: 0 0 10px rgba(168, 85, 247, 0.35);
+  --glow-md: 0 0 22px rgba(168, 85, 247, 0.48);
+  --glow-lg: 0 0 38px rgba(168, 85, 247, 0.6);
+  --glow-arc: 0 0 16px rgba(236, 72, 153, 0.45);
+  --glow-card: 0 8px 32px 0 rgba(0, 0, 0, 0.55);
+
+  --accent-cyan: var(--accent-primary);
+  --accent-cyan-dim: var(--accent-primary-dim);
+  --accent-cyan-glow: var(--accent-primary-glow);
+  --glow-cyan-sm: var(--glow-sm);
+  --glow-cyan-md: var(--glow-md);
+  --glow-cyan-lg: var(--glow-lg);
+}
+
+body.theme-ice,
+[data-theme='ice'] {
+  --theme-id: 'ice';
+  --theme-name: 'Ice Blue';
+
+  --bg-dark-void: #03060c;
+  --bg-dark-base: #070e17;
+  --bg-dark-surface: #0b1522;
+  --bg-dark-card: rgba(11, 22, 36, 0.8);
+  --bg-dark-input: rgba(15, 29, 48, 0.88);
+  --bg-glass-panel: rgba(10, 20, 32, 0.75);
+
+  --accent-primary: #38bdf8;
+  --accent-primary-hover: #7dd3fc;
+  --accent-primary-dim: rgba(56, 189, 248, 0.22);
+  --accent-primary-glow: rgba(56, 189, 248, 0.55);
+  --accent-primary-subtle: rgba(56, 189, 248, 0.08);
+
+  --accent-secondary: #e2e8f0;
+  --accent-secondary-glow: rgba(226, 232, 240, 0.4);
+  --accent-secondary-dim: rgba(226, 232, 240, 0.15);
+
+  --orb-core-center: #ffffff;
+  --orb-core-inner: #38bdf8;
+  --orb-core-outer: #0284c7;
+  --orb-arc-highlight: #f1f5f9;
+  --orb-particle-primary: #7dd3fc;
+  --orb-particle-secondary: #e2e8f0;
+
+  --text-primary: #f0f9ff;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-highlight: #bae6fd;
+
+  --border-subtle: rgba(56, 189, 248, 0.16);
+  --border-bright: rgba(56, 189, 248, 0.45);
+  --border-glass: rgba(255, 255, 255, 0.09);
+  --border-arc: rgba(226, 232, 240, 0.3);
+
+  --glow-sm: 0 0 10px rgba(56, 189, 248, 0.35);
+  --glow-md: 0 0 22px rgba(56, 189, 248, 0.48);
+  --glow-lg: 0 0 38px rgba(56, 189, 248, 0.6);
+  --glow-arc: 0 0 16px rgba(226, 232, 240, 0.35);
+  --glow-card: 0 8px 32px 0 rgba(0, 0, 0, 0.55);
+
+  --accent-cyan: var(--accent-primary);
+  --accent-cyan-dim: var(--accent-primary-dim);
+  --accent-cyan-glow: var(--accent-primary-glow);
+  --glow-cyan-sm: var(--glow-sm);
+  --glow-cyan-md: var(--glow-md);
+  --glow-cyan-lg: var(--glow-lg);
+}
+
+:root {
+  /* Common typography and layout constants */
+  --font-display: 'Orbitron', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --glass-blur: blur(24px);
+  --glass-blur-heavy: blur(36px);
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  --transition-fast: 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}

@@ -1,0 +1,17 @@
+---
+title: "Operational Boundaries & Limitations"
+description: "Platform scope, model prerequisites, hardware constraints, and agentic safety boundaries in N.O.V.A v2.0."
+section: "privacy-and-security"
+order: 22
+status: "stable"
+version: "Windows • v2.0"
+---
+
+To keep expectations accurate across desktop deployments, note the following architectural boundaries:
+
+1. **Windows Only:** N.O.V.A targets Windows 10 and Windows 11 (64-bit) desktop systems.
+2. **Models Not Bundled:** Ollama and local models (`qwen3.5:4b`, `qwen3-vl:8b`) must be pulled separately on your device.
+3. **Opt-In External Integrations:** Core inference and speech run locally, while optional tools (Live Web Search, Weather, Gmail MCP, and configured MCP servers) communicate over the network when invoked.
+4. **Code Execution Specialist:** `VisionAgent`, `DesktopContextAgent`, and `ResearchAgent` are active inside `MasterOrchestrator`. The code execution specialist is not enabled in this release.
+5. **Confirmation-Gated Actions:** Destructive system operations and email drafts require explicit manual confirmation and never run autonomously.
+6. **`Qwen3-VL 8B` Hardware Cost:** Vision inference with `qwen3-vl:8b` is computationally intensive on CPU and performs best with a dedicated GPU.

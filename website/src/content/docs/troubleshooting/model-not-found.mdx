@@ -1,0 +1,32 @@
+---
+title: "Model Not Found"
+description: "Fixing missing model errors for qwen3.5:4b or qwen3-vl:8b in Ollama."
+section: "troubleshooting"
+order: 24
+status: "stable"
+version: "Windows • Ollama"
+---
+
+N.O.V.A does not bundle AI models inside `NOVA-Setup.exe` or `NOVA-Portable.exe`. A "model not found" error means the model tag has not been pulled into your local Ollama registry.
+
+## Verify Installed Models
+
+```powershell
+ollama list
+```
+
+## Pull Required Models
+
+For standard text conversations:
+
+```powershell
+ollama pull qwen3.5:4b
+```
+
+For vision analysis (`VisionAgent`):
+
+```powershell
+ollama pull qwen3-vl:8b
+```
+
+Re-run `ollama list` to confirm the exact tag name matches before retrying in N.O.V.A.

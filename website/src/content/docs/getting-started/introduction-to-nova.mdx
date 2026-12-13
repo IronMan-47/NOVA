@@ -1,0 +1,28 @@
+---
+title: "Introduction to N.O.V.A"
+description: "Overview of N.O.V.A v2.0 (Neural Orchestration and Virtual Assistant), a local-first AI desktop assistant for Windows."
+section: "getting-started"
+order: 1
+status: "stable"
+version: "Windows • v2.0"
+---
+
+N.O.V.A (**Neural Orchestration and Virtual Assistant**) is a local-first AI desktop assistant for **Windows**. It combines private Ollama reasoning, user-authorized desktop perception, isolated speech processing, and sequential specialist-agent orchestration inside one controlled workspace.
+
+## Architecture at a Glance
+
+- **Presentation & 3D Surface:** Electron renderer, WebGL `nova-orb.glb` companion, compact floating widget, and local profile onboarding
+- **Orchestration & Planning Engine:** `MasterOrchestrator`, `TaskPlanner`, `SequentialPlanExecutor`, and deterministic `ResponseSynthesizer`
+- **Domain Specialists & Permissions:** `DesktopContextAgent`, `VisionAgent` (single-use capture token), `ResearchAgent` (Weather & Live Web Search), and Windows App Launcher/Closer
+- **Local Intelligence & Speech Pipeline:** `ModelManager` routing to Ollama `127.0.0.1:11434` (`qwen3.5:4b`, `qwen3-vl:8b`), plus an isolated Python worker (`faster-whisper` INT8 STT + `Piper TTS`)
+- **Security & Credential Boundary:** Context-isolated IPC, fail-closed `applicationCloser`, Windows DPAPI `safeStorage`, and read-only Gmail MCP with confirmation-gated drafts
+
+<Callout type="info" title="Models are managed separately via Ollama">
+N.O.V.A's Windows installer (`NOVA-Setup.exe`) and portable build (`NOVA-Portable.exe`) do not bundle AI model weights. You install Ollama and pull models separately on your machine.
+</Callout>
+
+## Next Steps
+
+- [What N.O.V.A does](/docs/getting-started/what-nova-does)
+- [Installation](/docs/getting-started/installation)
+- [Installing local models](/docs/getting-started/installing-local-models)

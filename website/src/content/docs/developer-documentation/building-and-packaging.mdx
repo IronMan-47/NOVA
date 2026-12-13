@@ -1,0 +1,31 @@
+---
+title: "Building and Packaging"
+description: "How electron-builder packages N.O.V.A for Windows and how releases are published externally."
+section: "developer-documentation"
+order: 42
+status: "stable"
+version: "Windows • electron-builder"
+---
+
+N.O.V.A's Windows desktop application is packaged using `electron-builder`.
+
+## Expected Local Build Outputs
+
+Desktop builds output to the desktop repository's `release/` directory:
+
+- `release/NOVA-Setup.exe` — Windows installer
+- `release/NOVA-Portable.exe` — Windows portable executable
+- `release/win-unpacked/NOVA.exe` — Unpackaged Windows application directory
+
+## Release Publishing Workflow
+
+1. Build and verify `NOVA-Setup.exe` and `NOVA-Portable.exe` in the desktop repository.
+2. Generate SHA-256 checksums from the actual built artifacts:
+
+```powershell
+Get-FileHash .\release\NOVA-Setup.exe -Algorithm SHA256
+Get-FileHash .\release\NOVA-Portable.exe -Algorithm SHA256
+```
+
+3. Upload the verified executables (and checksums) to **GitHub Releases** (or your configured `RELEASE_MANIFEST_URL` host).
+4. Do **not** commit binary builds into the website repository or publish unverified local builds.

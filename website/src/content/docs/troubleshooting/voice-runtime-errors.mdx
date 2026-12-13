@@ -1,0 +1,16 @@
+---
+title: "Voice Runtime Errors"
+description: "Troubleshooting faster-whisper speech recognition and Piper TTS speech synthesis on Windows."
+section: "troubleshooting"
+order: 27
+status: "implemented"
+version: "Windows • Voice Runtime"
+---
+
+N.O.V.A's voice pipeline uses `faster-whisper` for local speech-to-text and **Piper TTS** for local speech output.
+
+## Checks on Windows
+
+1. **Microphone Permissions:** Open **Windows Settings → Privacy & security → Microphone** and ensure desktop apps are allowed to access your microphone.
+2. **Default Audio Devices:** Verify your input microphone and output speakers/headphones are active and not muted in Windows Sound settings.
+3. **Isolate Text vs. Voice:** Test a typed prompt with `qwen3.5:4b` first to verify Ollama is healthy before debugging the voice runtime.

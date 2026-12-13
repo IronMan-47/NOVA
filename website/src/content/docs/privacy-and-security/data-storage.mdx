@@ -1,0 +1,15 @@
+---
+title: "Data Storage"
+description: "What data is stored locally on Windows, how credentials are protected with DPAPI, and what stays in volatile memory."
+section: "privacy-and-security"
+order: 18
+status: "stable"
+version: "Windows • v2.0"
+---
+
+## Local Storage Boundaries
+
+- **Application State & Configuration:** Stored locally on your Windows system by the Electron application.
+- **Credential Vault:** Sensitive integration tokens are encrypted at rest via Windows DPAPI `safeStorage`.
+- **Model Weights:** Downloaded and stored locally by **Ollama** in its own model storage directory outside the N.O.V.A installer.
+- **Screen Captures:** Held strictly in volatile memory during perception tasks via single-use capture tokens rather than persisted as screenshot files on disk.

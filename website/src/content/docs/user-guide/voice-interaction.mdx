@@ -1,0 +1,17 @@
+---
+title: "Voice Interaction"
+description: "Using local speech recognition (faster-whisper INT8) and local text-to-speech (Piper TTS) in N.O.V.A v2.0."
+section: "user-guide"
+order: 10
+status: "implemented"
+version: "Windows • faster-whisper + Piper TTS"
+---
+
+N.O.V.A includes a local speech pipeline combining **faster-whisper** INT8 (speech-to-text) and **Piper TTS** (neural text-to-speech) inside an isolated Python worker.
+
+## Voice Workflow
+
+- **Composer-Level Dictation:** Trigger speech-to-text directly inside the chat composer or floating companion HUD. Dictated transcripts populate the input box and never auto-send without your confirmation.
+- **Dual-Channel Audio Replies:** `ResponseSynthesizer` produces concise spoken summaries played locally through `Piper TTS` alongside full written responses.
+
+If microphone capture or audio playback fails, see [Voice runtime errors](/docs/troubleshooting/voice-runtime-errors).

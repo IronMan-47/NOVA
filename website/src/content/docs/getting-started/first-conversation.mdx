@@ -1,0 +1,29 @@
+---
+title: "First Conversation"
+description: "Run your first local text conversation in N.O.V.A using Ollama and qwen3.5:4b."
+section: "getting-started"
+order: 7
+status: "approved"
+version: "Windows • v2.0"
+---
+
+Once N.O.V.A is installed, Ollama is running, and `qwen3.5:4b` is pulled, you are ready for your first local conversation.
+
+## Starting a Text Conversation
+
+1. Confirm Ollama is active (`ollama list` shows `qwen3.5:4b`).
+2. Launch **N.O.V.A**.
+3. Verify that `qwen3.5:4b` is selected in the active model selector.
+4. Type a prompt into the conversation input and submit it.
+
+## What Happens Under the Hood
+
+1. Your input enters the **Orchestration & Planning Engine**.
+2. **ModelManager** resolves your active model configuration (`qwen3.5:4b`).
+3. The prompt is routed locally to your **Ollama** daemon on `127.0.0.1:11434`.
+4. Ollama generates the reply on your hardware and streams dual-channel output back to the N.O.V.A Electron interface.
+
+## Exploring Further
+
+- Try spoken input and audio replies in [Voice interaction](/docs/user-guide/voice-interaction).
+- Learn how N.O.V.A reads active Windows context in [Screen perception](/docs/user-guide/screen-perception).

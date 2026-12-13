@@ -1,0 +1,30 @@
+---
+title: "What N.O.V.A Does"
+description: "Summary of N.O.V.A v2.0 capabilities across local intelligence, desktop perception, multi-agent orchestration, and voice interaction."
+section: "getting-started"
+order: 2
+status: "implemented"
+version: "Windows • v2.0"
+---
+
+N.O.V.A bridges local language models, desktop perception, and multi-agent orchestration so you can interact via text or voice while retaining full visibility and control over what runs.
+
+## Core Capabilities
+
+### 1. Local Intelligence & Model Routing
+- Connects to a local **Ollama** instance on `127.0.0.1:11434` through `ModelManager`.
+- Routes text reasoning (`qwen3.5:4b`) and visual analysis (`qwen3-vl:8b`) locally.
+
+### 2. Desktop Intelligence & Vision
+- **User-authorized screen capture:** Triggered explicitly by the user via a single-use capture token and held strictly in volatile memory.
+- **Windows OCR & UI Automation:** Extracts visible text and structured interface context from desktop applications.
+- **Vision pipeline:** Analyzes authorized captures via `Qwen3-VL 8B` (dedicated GPU recommended for fastest throughput).
+
+### 3. Specialist-Agent Orchestration & Chat Integration
+- **Intent classification & validated planning:** `MasterOrchestrator` and `TaskPlanner` construct validated sequential execution plans.
+- **Sequential specialist agents:** Coordinates `VisionAgent`, `DesktopContextAgent`, and `ResearchAgent` with partial-result handling and request-scoped cancellation.
+- **Response synthesis & persistence:** `ResponseSynthesizer` merges verified findings into dual-channel spoken and written replies with conversation persistence and deterministic fallback.
+
+### 4. Local Voice & Floating Companion
+- Integrates an isolated Python worker for `faster-whisper` INT8 dictation (never auto-sends) and `Piper TTS` voice playback.
+- Provides full-screen, compact split-screen, and floating `nova-orb.glb` desktop companion modes.

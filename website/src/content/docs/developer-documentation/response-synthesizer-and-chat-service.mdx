@@ -1,0 +1,16 @@
+---
+title: "ResponseSynthesizer and ChatService"
+description: "How ResponseSynthesizer merges specialist outputs into dual-channel replies and integrates with ChatService persistence."
+section: "developer-documentation"
+order: 41
+status: "approved"
+version: "Windows • v2.0"
+---
+
+`ResponseSynthesizer` and `ChatService` connect N.O.V.A's sequential orchestration pipeline directly to the desktop chat workspace and local voice playback.
+
+## Responsibilities
+
+- **`ResponseSynthesizer`:** Combines verified outputs from `VisionAgent`, `DesktopContextAgent`, and `ResearchAgent` into dual-channel written and spoken responses along with explicit warnings and execution status.
+- **`ChatService` Integration:** Routes supported requests through `MasterOrchestrator`, preserves deterministic fallback behavior, and persists conversation history locally.
+- **Transparent Status Reporting:** Surfaces failed, cancelled, or confirmation-required steps clearly rather than masking unexecuted work.

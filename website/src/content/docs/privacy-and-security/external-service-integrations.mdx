@@ -1,0 +1,30 @@
+---
+title: "External Service Integrations"
+description: "Which N.O.V.A integrations communicate with external network services (MCP, web search, weather, Gmail)."
+section: "privacy-and-security"
+order: 20
+status: "stable"
+version: "Windows"
+---
+
+<Callout type="warning" title="N.O.V.A Is Not Completely Offline">
+Do not assume zero external network traffic when using N.O.V.A. While core AI model inference uses local Ollama, N.O.V.A includes integrations that communicate with external services.
+</Callout>
+
+## Verified External Integrations
+
+N.O.V.A includes integrations that require separate configuration and may send requests over the internet to external services, including:
+
+- **Web search**
+- **Weather**
+- **MCP (Model Context Protocol)** external servers when configured
+- **Gmail**
+
+## Data Flow Differentiation
+
+| Processing Path | Where It Runs | Leaves Your Computer? |
+| :--- | :--- | :--- |
+| Local chat (`qwen3.5:4b`) | Local Ollama daemon | No (local loopback) |
+| Desktop perception (OCR / UIA) | Windows local APIs | No (in-memory local processing) |
+| Voice STT/TTS (`faster-whisper` / Piper) | Local voice runtime | No |
+| Web search / Weather / Gmail / external MCP | External remote APIs | **Yes** — when configured and invoked |

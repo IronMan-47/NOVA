@@ -1,0 +1,98 @@
+---
+title: "Installing Local Models"
+description: "Complete guide to installing Ollama on Windows, pulling qwen3.5:4b and qwen3-vl:8b, verifying models, and understanding RAM and GPU behavior."
+section: "getting-started"
+order: 6
+status: "stable"
+version: "Ollama • qwen3.5:4b / qwen3-vl:8b"
+---
+
+N.O.V.A relies on **Ollama** for local AI model execution. Models are **not** bundled inside `NOVA-Setup.exe` or `NOVA-Portable.exe` — you download and manage them directly through Ollama.
+
+## 1. What Ollama Is
+
+**Ollama** is a local model runtime that downloads, stores, loads, and serves open-weight language and vision models on your computer. N.O.V.A communicates with Ollama locally on `127.0.0.1:11434` rather than shipping multi-gigabyte model weights inside the desktop installer.
+
+## 2. Installing Ollama on Windows
+
+1. Download the official Windows installer from [ollama.com](https://ollama.com).
+2. Run the installer and follow the setup prompts.
+3. Once installed, Ollama typically runs as a background tray application and registers the `ollama` command in your terminal.
+
+## 3. Verifying That Ollama Is Running
+
+Open **PowerShell** or **Command Prompt** and run:
+
+```powershell
+ollama --version
+```
+
+Then check whether the Ollama daemon is reachable:
+
+```powershell
+ollama list
+```
+
+If `ollama list` prints a table header (even if empty) without a connection error, the Ollama service is running. If it reports that it could not connect to the Ollama app, start Ollama from the Start Menu or run `ollama serve` in a terminal window.
+
+## 4. Installing the Default Text Model (`qwen3.5:4b`)
+
+N.O.V.A uses `qwen3.5:4b` as its default local reasoning model. Pull it using:
+
+```powershell
+ollama pull qwen3.5:4b
+```
+
+Wait for the manifest and model layers to finish downloading and verifying.
+
+## 5. Installing the Vision Model (`qwen3-vl:8b`)
+
+<Callout type="info" title="Qwen3-VL 8B Hardware Note">
+`qwen3-vl:8b` powers N.O.V.A's desktop vision pipeline and `VisionAgent`. `Qwen3-VL 8B` is computationally expensive on CPU, so a dedicated GPU with sufficient VRAM is recommended for responsive vision inference.
+</Callout>
+
+Pull the vision model with:
+
+```powershell
+ollama pull qwen3-vl:8b
+```
+
+## 6. Verifying Installed Models
+
+Confirm that the models appear in your local Ollama registry:
+
+```powershell
+ollama list
+```
+
+Verify that `qwen3.5:4b` (and `qwen3-vl:8b` if using vision features) appears in the `NAME` column.
+
+## 7. Connecting & Configuring Models in N.O.V.A
+
+1. Start **Ollama** first (or confirm its icon is active in the Windows system tray).
+2. Launch **N.O.V.A** and enable orchestration in application settings if using `MasterOrchestrator`.
+3. Open N.O.V.A's model configuration / Model Manager view and choose `qwen3.5:4b` for text interactions.
+4. Select `qwen3-vl:8b` when running vision workflows (`VisionAgent`).
+
+## 8. What to Do When Ollama Is Not Running
+
+If N.O.V.A displays a model connection or inference error:
+
+1. Check the Windows system tray for the Ollama icon.
+2. If it is absent, start Ollama from the Windows Start Menu or run:
+
+```powershell
+ollama serve
+```
+
+3. Re-run `ollama list` in PowerShell to verify the daemon responds, then retry inside N.O.V.A.
+
+## 9. How Model Loading Affects RAM and Inference Speed
+
+- **Memory footprint:** Loading a local model reserves memory (GPU VRAM if offloaded, otherwise system RAM) for the model weights and active context window. Larger models such as `qwen3-vl:8b` require substantially more memory than `qwen3.5:4b`.
+- **Cold-start delay:** The first prompt after launching or switching models takes longer because Ollama must load the model weights from disk into memory. Subsequent prompts reuse the loaded model until it unloads after inactivity.
+- **System responsiveness:** If available RAM/VRAM is tight, Windows may page memory to disk, noticeably slowing both inference and other desktop apps.
+
+## 10. Integrated GPUs vs. Dedicated GPUs
+
+Integrated GPUs (iGPUs) share system RAM and memory bandwidth with the CPU and generally have lower compute throughput than dedicated discrete GPUs (dGPUs) with dedicated high-bandwidth VRAM. Expect slower token generation speeds and longer vision-analysis turnaround on integrated graphics or CPU-only execution.

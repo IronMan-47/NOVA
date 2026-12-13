@@ -1,0 +1,26 @@
+---
+title: "Release Status & Compatibility"
+description: "Platform compatibility, subsystem summary, and runtime prerequisites for N.O.V.A v2.0 on Windows."
+section: "roadmap-and-releases"
+order: 47
+status: "stable"
+version: "Windows • v2.0"
+---
+
+N.O.V.A v2.0 unifies local Ollama reasoning, user-authorized Windows perception, isolated voice processing, and multi-agent orchestration in a single Windows desktop application.
+
+## Subsystem Matrix
+
+| Layer | Subsystems | Status | Runtime Notes |
+| :--- | :--- | :--- | :--- |
+| **Presentation & 3D Surface** | Electron Renderer, `nova-orb.glb`, Floating Widget, Onboarding | **Active** | Full, compact, and floating standby modes with local profile setup |
+| **Orchestration & Planning** | `MasterOrchestrator`, `TaskPlanner`, `SequentialPlanExecutor`, `ResponseSynthesizer` | **Active** | Single-queue execution, deterministic fallback, and request-scoped cancellation |
+| **Domain Specialists** | `DesktopContextAgent`, `VisionAgent`, `ResearchAgent`, App Launcher/Closer | **Active** | Single-use capture tokens; destructive actions require manual confirmation |
+| **Local Intelligence & Voice** | `ModelManager`, Ollama (`qwen3.5:4b`, `qwen3-vl:8b`), `faster-whisper`, `Piper TTS` | **Active** | Loopback `127.0.0.1:11434` inference and isolated Python speech worker |
+| **Security & Credentials** | Context-Isolated IPC, `applicationCloser`, Windows DPAPI `safeStorage`, Gmail MCP | **Active** | Fail-closed process verification and confirmation-gated email drafts |
+
+## Platform Compatibility
+
+- **Operating System:** Windows 10 / Windows 11 (64-bit)
+- **Local AI Runtime:** Ollama running locally on `127.0.0.1:11434`
+- **Packaging Targets:** `NOVA-Setup.exe` (NSIS installer) and `NOVA-Portable.exe` (portable executable)

@@ -1,0 +1,17 @@
+---
+title: "MasterOrchestrator and Validated Planning"
+description: "How MasterOrchestrator classifies intent, builds validated execution plans, and coordinates sequential specialist execution."
+section: "developer-documentation"
+order: 39
+status: "approved"
+version: "Windows • v2.0"
+---
+
+`MasterOrchestrator` structures multi-step and context-aware requests into bounded, inspectable execution plans before delegating to domain specialists.
+
+## Orchestration Lifecycle
+
+1. **Intent Classification:** `IntentClassifier` inspects the incoming request alongside optional single-use screen captures and desktop context.
+2. **Validated Task Planning:** `TaskPlanner` generates and validates a structured 1–4 step `TaskPlan` before invoking any specialist.
+3. **Sequential Specialist Execution:** `SequentialPlanExecutor` runs assigned specialists (`VisionAgent`, `DesktopContextAgent`, `ResearchAgent`) sequentially through a single-queue CPU scheduler with request-scoped `AbortController` cancellation.
+4. **Deterministic Synthesis & Fallback:** `ResponseSynthesizer` merges verified findings and preserves deterministic fallback behavior—never claiming completion when a step failed or requires confirmation.

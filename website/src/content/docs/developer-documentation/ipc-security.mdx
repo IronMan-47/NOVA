@@ -1,0 +1,17 @@
+---
+title: "IPC Security"
+description: "Security boundaries between Electron renderer and main processes, fail-closed validation, and DPAPI storage."
+section: "developer-documentation"
+order: 36
+status: "approved"
+version: "Windows • v2.0"
+---
+
+Context-isolated Inter-Process Communication (IPC) bridges N.O.V.A's React/Three.js renderer with privileged operations in the Electron main process.
+
+## Core Security Principles
+
+- Expose only explicit, schema-validated capabilities across IPC boundaries rather than raw Node.js or shell primitives.
+- Keep user-initiated screen capture frames in volatile memory via single-use capture tokens rather than writing screenshot dumps to disk.
+- Enforce fail-closed identity matching in `applicationCloser` before closing Windows applications.
+- Encrypt sensitive local credentials via Windows DPAPI `safeStorage` and gate email drafts or desktop mutations behind explicit user confirmation.

@@ -1,0 +1,43 @@
+---
+title: "Installation"
+description: "How to install N.O.V.A on Windows using NOVA-Setup.exe or NOVA-Portable.exe."
+section: "getting-started"
+order: 3
+status: "stable"
+version: "Windows • electron-builder"
+---
+
+N.O.V.A currently targets **Windows (64-bit)** desktop systems and is packaged with `electron-builder` into two distribution formats.
+
+## Distribution Formats
+
+| Artifact | Format | When to choose |
+| :--- | :--- | :--- |
+| `NOVA-Setup.exe` | Standard Windows Installer | Recommended for daily desktop use with Start Menu shortcuts and standard uninstallation. |
+| `NOVA-Portable.exe` | Portable Executable | Ideal for testing or running N.O.V.A without writing installer entries to the system. |
+
+<Callout type="info" title="Release Availability">
+Verified public builds are published on the [Download page](/download) once uploaded to the configured release hosting provider. Do not download executables from untrusted third-party mirrors.
+</Callout>
+
+## Installing with `NOVA-Setup.exe`
+
+1. Visit the [Download Center](/download) and download `NOVA-Setup.exe` from a published release.
+2. Optionally verify the SHA-256 checksum listed on the download page using PowerShell:
+
+```powershell
+Get-FileHash .\NOVA-Setup.exe -Algorithm SHA256
+```
+
+3. Run `NOVA-Setup.exe` and follow the Windows installer prompts.
+4. Proceed to [First launch](/docs/getting-started/first-launch) and [Installing local models](/docs/getting-started/installing-local-models).
+
+## Running `NOVA-Portable.exe`
+
+1. Download `NOVA-Portable.exe` from the [Download Center](/download).
+2. Verify its SHA-256 checksum if published.
+3. Place the executable in a dedicated folder where you have write permissions and double-click to launch.
+
+## Unpackaged Build Reference (Developers)
+
+When building locally from the desktop source repository, `electron-builder` also produces an unpackaged directory at `release/win-unpacked/NOVA.exe`. End users should always prefer verified published release assets.

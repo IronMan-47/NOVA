@@ -1,0 +1,1 @@
+Place genuine N.O.V.A Windows desktop application screenshots in this folder (for example: workspace.png, model-manager.png, perception.png) when ready to replace the schematic placeholder in src/components/ProductPreview.tsx.

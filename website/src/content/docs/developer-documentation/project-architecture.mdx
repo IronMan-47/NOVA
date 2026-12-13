@@ -1,0 +1,38 @@
+---
+title: "Project Architecture"
+description: "5-layer architecture of N.O.V.A v2.0 across presentation, orchestration, specialists, local AI/speech, and security."
+section: "developer-documentation"
+order: 31
+status: "approved"
+version: "Windows • v2.0"
+---
+
+N.O.V.A v2.0 is built around a modular 5-layer Windows Electron architecture connecting a Three.js 3D surface, deterministic orchestration, domain specialists, local Ollama and speech runtimes, and strict OS security boundaries.
+
+## 5-Layer Software Architecture
+
+1. **Presentation & 3D Surface:** Electron renderer, WebGL `nova-orb.glb` companion, compact floating widget, and local onboarding & profile calibration.
+2. **Orchestration & Planning Engine:** `MasterOrchestrator`, `TaskPlanner`, `SequentialPlanExecutor`, and deterministic `ResponseSynthesizer`.
+3. **Domain Specialists & Permissions:** `DesktopContextAgent`, `VisionAgent` (single-use user capture token), `ResearchAgent` (Weather & Live Web Search), and Windows App Launcher/Closer.
+4. **Local Intelligence & Speech Pipeline:** `ModelManager` routing to local Ollama `127.0.0.1:11434` (`qwen3.5:4b`, `qwen3-vl:8b`), plus an isolated Python worker (`faster-whisper` INT8 STT + `Piper TTS`).
+5. **Security & Credential Boundary:** Context-isolated IPC, fail-closed `applicationCloser`, Windows DPAPI `safeStorage`, and read-only Gmail MCP with confirmation-gated drafts.
+
+## End-to-End Execution Pipeline
+
+```text
+01 — INPUT
+User message + optional faster-whisper dictation + single-use screen capture
+    ↓
+02 — PROCESS
+IntentClassifier → TaskPlanner → SequentialPlanExecutor
+(VisionAgent, DesktopContextAgent, ResearchAgent) → ResponseSynthesizer
+    ↓
+03 — OUTPUT
+Dual-channel spoken + written reply + explicit status + local ChatService persistence
+```
+
+## Core Architectural Principles
+
+- **Deterministic Fallback:** Never claims task completion when a step fails, times out, or requires manual confirmation.
+- **Request-Scoped Cancellation:** Cancels in-flight orchestrated requests cleanly via `AbortController`.
+- **Repository Independence:** The public website stays decoupled from desktop Electron binaries and serves installers via external release hosting.

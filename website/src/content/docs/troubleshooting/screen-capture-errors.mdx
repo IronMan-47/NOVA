@@ -1,0 +1,14 @@
+---
+title: "Screen Capture Errors"
+description: "Troubleshooting Windows screen capture, OCR, and UI Automation perception issues."
+section: "troubleshooting"
+order: 28
+status: "implemented"
+version: "Windows • v2.0"
+---
+
+If desktop perception (`DesktopContextAgent` / `VisionAgent`) fails to capture window context:
+
+1. **Confirm Target Window State:** Minimized or protected system windows may restrict Windows OCR or UI Automation inspection.
+2. **Focus the Intended Window:** Active window awareness reads the currently focused desktop window when user-authorized capture is initiated.
+3. **Refresh Capture Token:** Capture tokens are single-use; initiate a fresh capture from the workspace or floating companion before retrying vision analysis.

@@ -1,0 +1,13 @@
+---
+title: "Screen Capture and Privacy"
+description: "How user-initiated screen capture works with single-use capture tokens and volatile in-memory processing."
+section: "privacy-and-security"
+order: 17
+status: "implemented"
+version: "Windows • v2.0"
+---
+
+Screen perception is sensitive by nature. N.O.V.A's screen capture pipeline is designed around two strict principles:
+
+1. **User-Initiated Capture:** Capture occurs only when the user explicitly triggers perception or live-viewing actions—never via silent background recording.
+2. **In-Memory Processing & Single-Use Tokens:** Captured screen frames are bound to a single-use `captureId` and kept in volatile memory for Windows OCR, UI Automation, and `VisionAgent` analysis rather than written to disk as screenshot image files.

@@ -1,0 +1,124 @@
+{
+  "name": "personal-assistant",
+  "version": "2.0.0",
+  "description": "NOVA — Neural Orchestration and Virtual Assistant",
+  "main": "dist-electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/dev.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build && node scripts/build-electron.mjs",
+    "build:electron": "node scripts/build-electron.mjs",
+    "package": "npm run build && electron-builder --win --x64",
+    "package:dir": "npm run build && electron-builder --dir --win --x64",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --maxWorkers=2"
+  },
+  "build": {
+    "appId": "com.nova.desktop.assistant",
+    "productName": "NOVA",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "dist-electron/voiceWorker.py",
+        "to": "voiceWorker.py"
+      },
+      {
+        "from": "voice-worker/requirements.txt",
+        "to": "voice-worker/requirements.txt"
+      },
+      {
+        "from": "scripts/setup-voice-runtime.ps1",
+        "to": "setup-voice-runtime.ps1"
+      },
+      {
+        "from": "dist-electron/closeAppHelper.ps1",
+        "to": "closeAppHelper.ps1"
+      },
+      {
+        "from": "dist-electron/resolveShortcutHelper.ps1",
+        "to": "resolveShortcutHelper.ps1"
+      },
+      {
+        "from": "dist-electron/scanAppsHelper.ps1",
+        "to": "scanAppsHelper.ps1"
+      },
+      {
+        "from": "dist-electron/activeWindowHelper.ps1",
+        "to": "activeWindowHelper.ps1"
+      },
+      {
+        "from": "dist-electron/ocrHelper.ps1",
+        "to": "ocrHelper.ps1"
+      },
+      {
+        "from": "src/assets/nova-orb.glb",
+        "to": "nova-orb.glb"
+      },
+      {
+        "from": "build/icon.ico",
+        "to": "icon.ico"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "NOVA",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "NOVA-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "NOVA-Portable.${ext}"
+    }
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "lucide-react": "^1.66.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.2.1",
+    "concurrently": "^10.0.6",
+    "cross-env": "^10.1.0",
+    "electron": "^45.2.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5",
+    "wait-on": "^9.5.1"
+  }
+}

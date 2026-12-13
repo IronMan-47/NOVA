@@ -1,0 +1,20 @@
+---
+title: "Local AI Inference"
+description: "How N.O.V.A executes text, vision, and voice workloads locally on Windows."
+section: "privacy-and-security"
+order: 16
+status: "approved"
+version: "Windows • v2.0"
+---
+
+N.O.V.A's core AI inference is **local-first**: prompts and responses for text conversations are processed on your Windows machine using **Ollama** on loopback `127.0.0.1:11434`.
+
+## What Stays Local During Core Inference
+
+- Text reasoning routed to `qwen3.5:4b` via local Ollama (`127.0.0.1:11434`)
+- Vision analysis routed to `qwen3-vl:8b` via `VisionAgent` and local Ollama
+- Voice transcription via isolated `faster-whisper` INT8 and speech synthesis via `Piper TTS`
+
+## Important Distinction
+
+"Local inference" refers to the AI model runtime (Ollama) and voice/perception pipelines. Optional external tools (Live Web Search, Weather, Gmail MCP) communicate externally only when configured and explicitly invoked — see [External service integrations](/docs/privacy-and-security/external-service-integrations).

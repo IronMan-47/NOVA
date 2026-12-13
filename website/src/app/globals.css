@@ -1,0 +1,412 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-emerald-highlight: #34D399;
+  --color-zinc-accent: #18181B;
+}
+
+:root,
+html.dark {
+  --nova-bg: #000000;
+  --nova-bg-secondary: #070709;
+  --nova-surface: #18181B;
+  --nova-surface-card: rgba(24, 24, 27, 0.72);
+  --nova-glass: rgba(255, 255, 255, 0.05);
+  --nova-glass-hover: rgba(255, 255, 255, 0.09);
+  --nova-border: rgba(255, 255, 255, 0.1);
+  --nova-border-strong: rgba(255, 255, 255, 0.2);
+  --nova-text: #FAFAFA;
+  --nova-text-secondary: #E4E4E7;
+  --nova-muted: #A1A1AA;
+  --nova-subtle: #71717A;
+  --nova-emerald: #34D399;
+  --nova-emerald-soft: rgba(52, 211, 153, 0.12);
+  --nova-solid-bg: #FFFFFF;
+  --nova-solid-text: #000000;
+  --nova-solid-icon-bg: #18181B;
+  --nova-solid-icon-text: #FFFFFF;
+  --nova-code-bg: #09090B;
+  --nova-prose-link: #34D399;
+  --nova-grain-opacity: 0.15;
+  --nova-hero-bg: #000000;
+  --nova-hero-border: rgba(255, 255, 255, 0.1);
+  --nova-hero-heading: #FFFFFF;
+  --nova-hero-heading-muted: #A1A1AA;
+  --nova-hero-body: #A1A1AA;
+  --nova-hero-watermark: rgba(255, 255, 255, 0.035);
+  --nova-hero-pill-bg: rgba(255, 255, 255, 0.07);
+  --nova-hero-pill-border: rgba(255, 255, 255, 0.15);
+  --nova-hero-pill-text: #E4E4E7;
+  --nova-hero-card-bg: rgba(255, 255, 255, 0.05);
+  --nova-hero-card-border: rgba(255, 255, 255, 0.1);
+  --nova-hero-card-hover: rgba(255, 255, 255, 0.09);
+}
+
+html.light {
+  --nova-bg: #F4F4F5;
+  --nova-bg-secondary: #FFFFFF;
+  --nova-surface: #E4E4E7;
+  --nova-surface-card: rgba(255, 255, 255, 0.88);
+  --nova-glass: rgba(255, 255, 255, 0.72);
+  --nova-glass-hover: rgba(255, 255, 255, 0.96);
+  --nova-border: rgba(24, 24, 27, 0.1);
+  --nova-border-strong: rgba(24, 24, 27, 0.2);
+  --nova-text: #18181B;
+  --nova-text-secondary: #27272A;
+  --nova-muted: #52525B;
+  --nova-subtle: #71717A;
+  --nova-emerald: #059669;
+  --nova-emerald-soft: rgba(5, 150, 105, 0.11);
+  --nova-solid-bg: #18181B;
+  --nova-solid-text: #FFFFFF;
+  --nova-solid-icon-bg: #FFFFFF;
+  --nova-solid-icon-text: #18181B;
+  --nova-code-bg: #18181B;
+  --nova-prose-link: #059669;
+  --nova-grain-opacity: 0.035;
+  --nova-hero-bg: linear-gradient(135deg, #FFFFFF 0%, #F4F4F5 55%, #E4E4E7 100%);
+  --nova-hero-border: rgba(24, 24, 27, 0.1);
+  --nova-hero-heading: #09090B;
+  --nova-hero-heading-muted: #71717A;
+  --nova-hero-body: #52525B;
+  --nova-hero-watermark: rgba(24, 24, 27, 0.045);
+  --nova-hero-pill-bg: rgba(255, 255, 255, 0.85);
+  --nova-hero-pill-border: rgba(24, 24, 27, 0.12);
+  --nova-hero-pill-text: #27272A;
+  --nova-hero-card-bg: rgba(255, 255, 255, 0.78);
+  --nova-hero-card-border: rgba(24, 24, 27, 0.1);
+  --nova-hero-card-hover: rgba(255, 255, 255, 0.96);
+}
+
+.nova-hero-container {
+  background: var(--nova-hero-bg);
+  border-color: var(--nova-hero-border);
+}
+
+html.dark .nova-hero-light-waves {
+  display: none;
+}
+
+html.light .nova-hero-dark-waves {
+  display: none;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--nova-bg);
+    color: var(--nova-text);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-sans);
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+  }
+
+  ::selection {
+    background-color: rgba(52, 211, 153, 0.28);
+    color: inherit;
+  }
+}
+
+.nova-grain-overlay {
+  opacity: var(--nova-grain-opacity);
+  mix-blend-mode: overlay;
+}
+
+.nova-micro-label {
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Glassmorphism panels & compact pills */
+.nova-glass-panel {
+  background: var(--nova-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--nova-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: background-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nova-glass-pill {
+  background: var(--nova-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--nova-border);
+  transition: background-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nova-card-surface {
+  background: var(--nova-surface-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--nova-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: background-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nova-card-surface:hover {
+  border-color: var(--nova-border-strong);
+}
+
+.nova-interactive-pill {
+  transition: background-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nova-interactive-pill:hover {
+  transform: scale(1.05);
+}
+
+.nova-interactive-pill:active {
+  transform: scale(0.98);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nova-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.nova-reveal {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .nova-fade-in-up,
+  .nova-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .nova-glass-panel,
+  .nova-glass-pill,
+  .nova-card-surface,
+  .nova-interactive-pill {
+    transition: none !important;
+  }
+
+  .nova-interactive-pill:hover,
+  .nova-interactive-pill:active {
+    transform: none !important;
+  }
+}
+
+/* Documentation Prose — Dual-Mode Compatible */
+.nova-prose {
+  color: var(--nova-text-secondary);
+  line-height: 1.75;
+  font-size: 0.98rem;
+  font-weight: 400;
+}
+
+.nova-prose > :first-child {
+  margin-top: 0;
+}
+
+.nova-prose h1 {
+  color: var(--nova-text);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  margin-bottom: 1rem;
+}
+
+.nova-prose h2 {
+  color: var(--nova-text);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--nova-border);
+  scroll-margin-top: 6rem;
+}
+
+.nova-prose h3 {
+  color: var(--nova-text);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  margin-top: 1.75rem;
+  margin-bottom: 0.65rem;
+  scroll-margin-top: 6rem;
+}
+
+.nova-prose p {
+  margin-top: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+.nova-prose ul,
+.nova-prose ol {
+  margin-top: 0.85rem;
+  margin-bottom: 1rem;
+  padding-left: 1.4rem;
+}
+
+.nova-prose ul {
+  list-style-type: disc;
+}
+
+.nova-prose ol {
+  list-style-type: decimal;
+}
+
+.nova-prose li {
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.nova-prose li > strong,
+.nova-prose strong {
+  color: var(--nova-text);
+  font-weight: 600;
+}
+
+.nova-prose a {
+  color: var(--nova-prose-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(52, 211, 153, 0.4);
+  transition: opacity 0.2s ease;
+}
+
+.nova-prose a:hover {
+  opacity: 0.85;
+}
+
+.nova-prose blockquote {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--nova-emerald);
+  background-color: var(--nova-glass);
+  border-radius: 0 0.75rem 0.75rem 0;
+  color: var(--nova-muted);
+}
+
+.nova-prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background-color: var(--nova-glass);
+  border: 1px solid var(--nova-border);
+  color: var(--nova-text);
+  padding: 0.15em 0.45em;
+  border-radius: 0.45rem;
+}
+
+.nova-prose pre {
+  margin: 1.25rem 0;
+  overflow-x: auto;
+}
+
+.nova-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+  border: 1px solid var(--nova-border);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.nova-prose thead {
+  background-color: var(--nova-glass);
+}
+
+.nova-prose th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--nova-text);
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--nova-border);
+}
+
+.nova-prose td {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--nova-border);
+  color: var(--nova-text-secondary);
+  vertical-align: top;
+}
+
+.nova-prose tr:last-child td {
+  border-bottom: none;
+}
+
+.nova-prose hr {
+  border: none;
+  border-top: 1px solid var(--nova-border);
+  margin: 2rem 0;
+}
+
+@keyframes novaTickerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.nova-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: novaTickerScroll 34s linear infinite;
+}
+
+.nova-ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nova-ticker-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+}

@@ -1,0 +1,18 @@
+---
+title: "High Memory Usage"
+description: "Understanding why local LLMs and vision models consume significant RAM and how to reduce pressure."
+section: "troubleshooting"
+order: 26
+status: "stable"
+version: "Windows"
+---
+
+Running local AI models (`qwen3.5:4b`, `qwen3-vl:8b`), `faster-whisper`, Piper TTS, and an Electron desktop app concurrently consumes significant system RAM and/or GPU VRAM.
+
+## Reducing Memory Pressure
+
+- **Prefer `qwen3.5:4b` over `qwen3-vl:8b`** when you do not need preview vision analysis.
+- **Avoid rapid model switching** back and forth so Ollama does not keep multiple models resident simultaneously.
+- **Close memory-heavy browser tabs or background apps** while running local inference on integrated-GPU or lower-RAM laptops.
+
+Note that exact hardware minimum specifications are pending formal benchmarking by the desktop team.

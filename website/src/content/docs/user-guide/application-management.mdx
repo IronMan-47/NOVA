@@ -1,0 +1,23 @@
+---
+title: "Application Management"
+description: "Managing N.O.V.A installation, updates, and local runtime processes on Windows."
+section: "user-guide"
+order: 14
+status: "stable"
+version: "Windows"
+---
+
+N.O.V.A runs as a Windows desktop Electron application packaged with `electron-builder`.
+
+## Managing Your Installation
+
+- **Standard Install (`NOVA-Setup.exe`):** Installed under Windows user/program directories with Start Menu shortcuts and standard Add/Remove Programs uninstallation.
+- **Portable Mode (`NOVA-Portable.exe`):** Self-contained binary that runs from a directory of your choice.
+
+## Checking for Releases
+
+New Windows builds are distributed through the [Download Center](/download). Before upgrading, verify the version tag, release notes, and SHA-256 checksum when published.
+
+## Managing Dependent Runtimes
+
+- **Ollama:** Runs independently from N.O.V.A. Updating or uninstalling N.O.V.A does not automatically uninstall Ollama or delete your downloaded Ollama models.

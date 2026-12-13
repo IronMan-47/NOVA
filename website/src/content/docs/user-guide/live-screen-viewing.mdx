@@ -1,0 +1,19 @@
+---
+title: "Live Screen Viewing"
+description: "How user-authorized screen viewing works with N.O.V.A's desktop perception pipeline."
+section: "user-guide"
+order: 12
+status: "implemented"
+version: "Windows • v2.0"
+---
+
+<Callout type="info" title="Explicit User Capture Boundary">
+Screen viewing and capture in N.O.V.A require explicit user initiation and bind each capture to a single-use token kept strictly in memory.
+</Callout>
+
+Live Screen Viewing pairs user-authorized desktop capture with N.O.V.A's perception layer.
+
+## Key Principles
+
+- **Explicit User Authorization:** Screen capture is initiated explicitly by the user rather than continuous silent background recording.
+- **In-Memory Processing:** Captured frames stay in volatile memory for OCR, UI Automation, and `VisionAgent` analysis rather than persisting as screenshot files on disk.

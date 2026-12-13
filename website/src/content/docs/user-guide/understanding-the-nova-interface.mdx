@@ -1,0 +1,17 @@
+---
+title: "Understanding the N.O.V.A Interface"
+description: "Overview of the N.O.V.A v2.0 Electron workspace, 3D companion orb, compact mode, and local onboarding."
+section: "user-guide"
+order: 8
+status: "implemented"
+version: "Windows • v2.0"
+---
+
+N.O.V.A's desktop interface is built with **Electron**, **React**, **TypeScript**, and **Three.js**, connecting the user-facing workspace and `nova-orb.glb` 3D core directly to `MasterOrchestrator`.
+
+## Workspace Modes & Controls
+
+- **Full & Compact Chat Workspace:** Connected to `ChatService` so supported requests flow through `MasterOrchestrator`, sequential specialist agents, and `ResponseSynthesizer` with transparent warnings, execution status, and conversation persistence.
+- **Floating 3D Companion Widget:** Always-accessible desktop standby orb (`nova-orb.glb`) with an expandable quick-action bar.
+- **Model & Perception Controls:** Configure active Ollama models (`qwen3.5:4b`, `qwen3-vl:8b`), dictate via `faster-whisper`, and trigger user-authorized screen captures.
+- **First-Launch Onboarding:** Guides new setups through local profile calibration and Ollama `/api/tags` readiness verification.

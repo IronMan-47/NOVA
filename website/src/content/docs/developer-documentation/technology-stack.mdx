@@ -1,0 +1,31 @@
+---
+title: "Technology Stack"
+description: "Technology stack powering the N.O.V.A v2.0 Windows desktop application and public website."
+section: "developer-documentation"
+order: 32
+status: "stable"
+version: "Windows • v2.0"
+---
+
+## Desktop Application Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| Presentation & 3D Surface | Electron, React, TypeScript, Vite, Three.js (`nova-orb.glb`) |
+| Orchestration & Planning | `MasterOrchestrator`, `TaskPlanner`, `SequentialPlanExecutor`, `ResponseSynthesizer` |
+| Domain Specialists | `DesktopContextAgent`, `VisionAgent`, `ResearchAgent`, Windows App Launcher/Closer |
+| Local Intelligence | `ModelManager` → Ollama `127.0.0.1:11434` (`qwen3.5:4b` text, `qwen3-vl:8b` vision) |
+| Speech Runtime | Isolated Python worker (`faster-whisper` INT8 STT + `Piper TTS`) |
+| Desktop Perception | Windows screen capture (single-use token), Windows OCR, Windows UI Automation |
+| Security & Credentials | Context-isolated IPC, fail-closed `applicationCloser`, Windows DPAPI `safeStorage`, Gmail MCP |
+| Packaging | `electron-builder` (`NOVA-Setup.exe`, `NOVA-Portable.exe`) |
+
+## Public Website & Documentation Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| Web Framework | Next.js (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| Documentation | MDX (`next-mdx-remote`, `remark-gfm`, `rehype-slug`) |
+| Release Distribution | Configurable GitHub Releases API / release manifest |

@@ -1,0 +1,151 @@
+.solar-system-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  overflow: visible;
+}
+
+.solar-system-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+/* Background celestial corona glow */
+.solar-backdrop-corona {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.28) 0%, rgba(59, 130, 246, 0.12) 50%, transparent 75%);
+  filter: blur(14px);
+  pointer-events: none;
+  z-index: 0;
+  transition: all 0.3s ease;
+}
+
+.solar-system-wrapper.state-thinking .solar-backdrop-corona {
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.4) 0%, rgba(126, 34, 206, 0.2) 55%, transparent 75%);
+  filter: blur(18px);
+}
+
+.solar-system-wrapper.state-responding .solar-backdrop-corona {
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.5) 0%, rgba(14, 165, 233, 0.25) 55%, transparent 75%);
+  filter: blur(20px);
+}
+
+/* Orbit Lines */
+.orbit-path {
+  fill: none;
+  stroke: rgba(0, 240, 255, 0.3);
+  stroke-width: 1.1;
+  stroke-dasharray: 4 2;
+  transition: stroke 0.3s ease;
+}
+
+.orbit-path.orbit-outer {
+  stroke: rgba(129, 140, 248, 0.25);
+  stroke-dasharray: 5 3;
+}
+
+.solar-system-wrapper.state-thinking .orbit-path {
+  stroke: rgba(192, 132, 252, 0.45);
+}
+
+/* Central Sun Corona Animation */
+.sun-corona {
+  animation: coronaPulse 3s ease-in-out infinite alternate;
+  transform-origin: 100px 100px;
+}
+
+.solar-system-wrapper.state-thinking .sun-corona {
+  animation: coronaPulse 1.2s ease-in-out infinite alternate;
+}
+
+.solar-system-wrapper.state-responding .sun-corona {
+  animation: coronaPulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes coronaPulse {
+  0% {
+    r: 18px;
+    opacity: 0.35;
+  }
+  100% {
+    r: 24px;
+    opacity: 0.75;
+  }
+}
+
+/* Orbital Rotations around (100px, 100px) */
+.orbit-group {
+  transform-origin: 100px 100px;
+}
+
+.orbit-1 {
+  animation: orbitRotate 12s linear infinite;
+}
+
+.orbit-2 {
+  animation: orbitRotateReverse 18s linear infinite;
+}
+
+.orbit-3 {
+  animation: orbitRotate 26s linear infinite;
+}
+
+.orbit-4 {
+  animation: orbitRotateReverse 34s linear infinite;
+}
+
+/* Faster cadence when Thinking */
+.solar-system-wrapper.state-thinking .orbit-1 {
+  animation-duration: 4s;
+}
+.solar-system-wrapper.state-thinking .orbit-2 {
+  animation-duration: 6s;
+}
+.solar-system-wrapper.state-thinking .orbit-3 {
+  animation-duration: 9s;
+}
+.solar-system-wrapper.state-thinking .orbit-4 {
+  animation-duration: 12s;
+}
+
+/* Responding state cadence */
+.solar-system-wrapper.state-responding .orbit-1 {
+  animation-duration: 6s;
+}
+.solar-system-wrapper.state-responding .orbit-2 {
+  animation-duration: 9s;
+}
+.solar-system-wrapper.state-responding .orbit-3 {
+  animation-duration: 13s;
+}
+.solar-system-wrapper.state-responding .orbit-4 {
+  animation-duration: 17s;
+}
+
+@keyframes orbitRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitRotateReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}

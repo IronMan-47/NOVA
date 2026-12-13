@@ -1,0 +1,17 @@
+---
+title: "ModelManager"
+description: "How ModelManager coordinates Ollama model discovery, routing, and active model selection on 127.0.0.1:11434."
+section: "developer-documentation"
+order: 38
+status: "approved"
+version: "Windows • v2.0"
+---
+
+`ModelManager` manages N.O.V.A's runtime connection to local **Ollama** models on `127.0.0.1:11434`.
+
+## Responsibilities
+
+- Queries local Ollama model availability via `/api/tags` (`qwen3.5:4b` default text, `qwen3-vl:8b` vision).
+- Tracks the active model selection configured by the user.
+- Routes text and visual inference requests through the Intelligence Abstraction without coupling UI state to raw Ollama payloads.
+- Surfaces clear connection or missing-model readiness states when Ollama is stopped or a required tag has not been pulled yet.

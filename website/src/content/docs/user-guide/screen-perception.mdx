@@ -1,0 +1,26 @@
+---
+title: "Screen Perception"
+description: "How N.O.V.A reads active Windows context using active window awareness, Windows OCR, UI Automation, and screen change detection."
+section: "user-guide"
+order: 11
+status: "implemented"
+version: "Windows • v2.0"
+---
+
+N.O.V.A's **Desktop Perception Engine** gives the assistant awareness of your Windows desktop context when you request perception-assisted help.
+
+## Perception Signals
+
+N.O.V.A's perception engine combines four Windows-native signals:
+
+1. **Active Window Awareness:** Identifies which application window currently has focus.
+2. **Windows OCR:** Extracts readable text rendered inside the captured region or window.
+3. **UI Automation Context:** Reads structured interface controls, labels, and hierarchy exposed by Windows UI Automation.
+4. **Screen Change Detection:** Detects meaningful visual updates between captures.
+
+## Privacy Design
+
+- Screen capture is **user-initiated**.
+- Captured frames are held in **volatile memory** during processing rather than being saved to disk as persistent screenshot files.
+
+See [Screen capture and privacy](/docs/privacy-and-security/screen-capture-and-privacy) for full transparency details.

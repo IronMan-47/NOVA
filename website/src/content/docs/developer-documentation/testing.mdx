@@ -1,0 +1,25 @@
+---
+title: "Testing & Verification"
+description: "Automated verification coverage across N.O.V.A's desktop runtime and public product website."
+section: "developer-documentation"
+order: 44
+status: "approved"
+version: "Windows • v2.0"
+---
+
+N.O.V.A verifies core subsystems with automated unit and integration tests alongside TypeScript and production build checks.
+
+## Desktop Verification Scope
+
+- **Framework:** Vitest + TypeScript (`tsc --noEmit`) + Vite/esbuild production bundling
+- **Covered Subsystems:** Intelligence abstraction, `ModelManager` loopback enforcement, desktop perception and single-use vision tokens, `TaskPlanner` validation, sequential specialist agents, `ResponseSynthesizer`, `ChatService` integration, request-scoped cancellation, `applicationCloser` fail-closed verification, and voice roundtrip checks.
+
+## Website QA Checks
+
+For this public website repository, run:
+
+```powershell
+npm run typecheck
+npm run lint
+npm run build
+```

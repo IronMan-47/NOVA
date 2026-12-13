@@ -1,0 +1,24 @@
+---
+title: "Specialist Agents"
+description: "Overview of VisionAgent, DesktopContextAgent, ResearchAgent, and action boundary enforcement."
+section: "developer-documentation"
+order: 40
+status: "approved"
+version: "Windows • v2.0"
+---
+
+N.O.V.A coordinates domain-focused specialist agents sequentially under `MasterOrchestrator` and `SequentialPlanExecutor`.
+
+## Specialist Agents
+
+| Agent | Responsibility | Scope |
+| :--- | :--- | :--- |
+| `VisionAgent` | Analyzes user-authorized screen captures using `qwen3-vl:8b` | **Active** (single-use capture token) |
+| `DesktopContextAgent` | Inspects active window context, Windows OCR, and UI Automation signals | **Active** (read-only) |
+| `ResearchAgent` | Handles live web search, weather lookups, and read-only MCP queries | **Active** (read-only / confirmation-gated drafts) |
+| `CodingAgent` | Code execution specialist | **Not enabled** in this release |
+
+## Execution Guarantees
+
+- **Partial-Result Handling:** If an upstream step produces partial output or warnings, downstream synthesis surfaces those warnings transparently.
+- **Request-Scoped Cancellation:** In-flight specialist steps respect user cancellation scoped to the active request.

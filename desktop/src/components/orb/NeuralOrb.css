@@ -1,0 +1,82 @@
+.neural-orb-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.neural-orb-container.interactive {
+  cursor: pointer;
+}
+
+.orb-canvas {
+  position: relative;
+  z-index: 2;
+  display: block;
+}
+
+/* Background atmospheric glow */
+.orb-backdrop-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  height: 90%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.25) 0%, rgba(0, 102, 255, 0.1) 50%, transparent 70%);
+  filter: blur(14px);
+  z-index: 1;
+  pointer-events: none;
+  transition: all var(--transition-smooth);
+}
+
+.neural-orb-container:hover .orb-backdrop-glow {
+  transform: translate(-50%, -50%) scale(1.15);
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.4) 0%, rgba(0, 102, 255, 0.2) 60%, transparent 75%);
+  filter: blur(18px);
+}
+
+/* Size Variants */
+.neural-orb-container.small {
+  width: 88px;
+  height: 88px;
+}
+
+.neural-orb-container.medium {
+  width: 130px;
+  height: 130px;
+}
+
+.neural-orb-container.large {
+  width: 260px;
+  height: 260px;
+}
+
+/* State-reactive pulse rings */
+.orb-state-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ring-thinking {
+  width: 110%;
+  height: 110%;
+  border: 1.5px dashed rgba(168, 85, 247, 0.7);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+  animation: slowRotate 4s linear infinite;
+}
+
+.ring-responding {
+  width: 115%;
+  height: 115%;
+  border: 1.5px solid rgba(0, 240, 255, 0.8);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
+  animation: pulseGlow 1.2s ease-in-out infinite alternate;
+}

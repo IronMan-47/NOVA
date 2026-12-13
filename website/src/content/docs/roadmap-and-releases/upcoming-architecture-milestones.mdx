@@ -1,0 +1,20 @@
+---
+title: "5-Layer Architecture Overview"
+description: "Architectural breakdown of N.O.V.A v2.0 across presentation, orchestration, domain specialists, local intelligence, and security boundaries."
+section: "roadmap-and-releases"
+order: 48
+status: "approved"
+version: "v2.0"
+---
+
+<Callout type="info" title="Modular 5-Layer Desktop Design">
+N.O.V.A v2.0 separates UI rendering, deterministic planning, domain specialists, local AI/speech runtimes, and OS security enforcement into five distinct layers.
+</Callout>
+
+## Architectural Layers
+
+1. **Presentation & 3D Surface:** Electron renderer, WebGL `nova-orb.glb` companion, compact floating widget, and local onboarding & profile calibration.
+2. **Orchestration & Planning Engine:** `MasterOrchestrator`, `TaskPlanner`, sequential `SequentialPlanExecutor`, and deterministic `ResponseSynthesizer`.
+3. **Domain Specialists & Permissions:** `DesktopContextAgent`, `VisionAgent` (single-use user capture token), `ResearchAgent` (Weather & Live Web Search), and Windows App Launcher/Closer.
+4. **Local Intelligence & Speech Pipeline:** `ModelManager` routing to local Ollama `127.0.0.1:11434` (`qwen3.5:4b`, `qwen3-vl:8b`), plus an isolated Python worker (`faster-whisper` INT8 STT + `Piper` TTS).
+5. **Security & Credential Boundary:** Context-isolated IPC, fail-closed `applicationCloser`, Windows DPAPI `safeStorage`, and read-only Gmail MCP with confirmation-gated drafts.

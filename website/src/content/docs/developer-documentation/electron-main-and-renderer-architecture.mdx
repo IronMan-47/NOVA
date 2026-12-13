@@ -1,0 +1,15 @@
+---
+title: "Electron Main and Renderer Architecture"
+description: "How N.O.V.A divides responsibilities between the Electron main process and React/TypeScript renderer."
+section: "developer-documentation"
+order: 35
+status: "implemented"
+version: "Windows • Electron"
+---
+
+N.O.V.A uses Electron's multi-process architecture:
+
+- **Renderer Process (React + TypeScript):** Renders the user interface, conversation views, model selection controls, settings, and live preview states.
+- **Main Process (Electron):** Manages application lifecycle, native Windows OS integrations, perception pipelines, Ollama communication, and `electron-builder` packaging targets.
+
+Keeping heavy OS perception and model-routing logic out of direct browser-style renderer execution preserves clean architectural separation and security boundaries.

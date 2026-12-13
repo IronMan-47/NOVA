@@ -1,0 +1,19 @@
+---
+title: "Intelligence Abstraction"
+description: "Intelligence Abstraction decoupling UI interactions from local Ollama model backends."
+section: "developer-documentation"
+order: 37
+status: "approved"
+version: "Windows • v2.0"
+---
+
+N.O.V.A's **Intelligence Abstraction** establishes a strict contract between user-facing workflows and underlying local model providers.
+
+## Purpose
+
+Instead of coupling React components directly to HTTP calls, the Intelligence Abstraction:
+
+1. Normalizes prompt and context payloads from text, voice, and perception layers.
+2. Delegates provider resolution and model selection to `ModelManager`.
+3. Routes execution strictly to local **Ollama** models (`qwen3.5:4b` and `qwen3-vl:8b`) on `127.0.0.1:11434`.
+4. Supplies the model routing layer consumed by `MasterOrchestrator` and specialist agents (`VisionAgent`, `DesktopContextAgent`, `ResearchAgent`).

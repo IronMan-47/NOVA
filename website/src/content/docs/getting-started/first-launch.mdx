@@ -1,0 +1,28 @@
+---
+title: "First Launch"
+description: "What to expect when launching N.O.V.A v2.0 on Windows, including profile setup and Ollama readiness verification."
+section: "getting-started"
+order: 4
+status: "stable"
+version: "Windows • v2.0"
+---
+
+When launching N.O.V.A on Windows, the Electron application initializes local configuration, renders the `nova-orb.glb` 3D core, and runs first-launch readiness checks for local services.
+
+## Pre-launch Checklist
+
+Before starting your first orchestrated or conversational session, verify:
+
+1. **Ollama is installed and running** locally on `127.0.0.1:11434`.
+2. **Required models are pulled:** `qwen3.5:4b` for text reasoning and `qwen3-vl:8b` for vision analysis.
+3. **Orchestration is enabled** in application settings for multi-step `MasterOrchestrator` specialist workflows.
+4. **Microphone access** is allowed in Windows Privacy settings if using `faster-whisper` voice dictation.
+
+<Callout type="info" title="Guided First-Run Onboarding">
+First-launch setup walks you through local profile calibration, Ollama `/api/tags` readiness detection, and your preferred visual workspace theme.
+</Callout>
+
+## Next Steps
+
+- [Connecting Ollama](/docs/getting-started/connecting-ollama)
+- [Installing local models](/docs/getting-started/installing-local-models)

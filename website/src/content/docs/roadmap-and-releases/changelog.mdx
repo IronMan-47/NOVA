@@ -1,0 +1,17 @@
+---
+title: "Release Notes & Changelog"
+description: "N.O.V.A v2.0 release overview and how published Windows installers appear in the Download Center."
+section: "roadmap-and-releases"
+order: 46
+status: "stable"
+version: "v2.0"
+---
+
+Public release notes and binary download links (`NOVA-Setup.exe`, `NOVA-Portable.exe`) are served dynamically in the [Download Center](/download) from the configured GitHub Releases repository or release manifest.
+
+## N.O.V.A v2.0 Highlights
+
+- **5-Layer Local-First Architecture:** Clean separation between the Electron/Three.js presentation surface, `MasterOrchestrator`, domain specialists, local Ollama/speech pipelines, and DPAPI credential storage.
+- **3D Companion & Floating Widget:** Embedded `nova-orb.glb` WebGL core across full-screen, compact split-screen, and floating standby modes.
+- **Local Voice Pipeline:** Isolated Python worker combining `faster-whisper` INT8 speech-to-text and `Piper TTS` synthesis.
+- **Release Distribution:** Driven by environment configuration (`NEXT_PUBLIC_GITHUB_OWNER` + `NEXT_PUBLIC_GITHUB_REPO` or `RELEASE_MANIFEST_URL`) with SHA-256 verification.

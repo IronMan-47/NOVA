@@ -1,0 +1,16 @@
+---
+title: "Operational Boundaries & Known Notes"
+description: "Operational scope, specialist guardrails, hardware considerations, and network disclosures for N.O.V.A v2.0."
+section: "roadmap-and-releases"
+order: 50
+status: "stable"
+version: "Windows • v2.0"
+---
+
+## Operational Boundaries & Hardware Notes
+
+1. **Code Execution Specialist:** `VisionAgent`, `DesktopContextAgent`, and `ResearchAgent` execute sequentially in `MasterOrchestrator`. The code execution specialist is not enabled in this release and will not mutate project files autonomously.
+2. **`Qwen3-VL 8B` Hardware Requirements:** Vision inference on CPU without a dedicated GPU can be slow or time out on high-resolution frames. A dedicated GPU with adequate VRAM is recommended for responsive vision analysis.
+3. **Destructive Action Guardrails:** File deletion and destructive system commands require explicit manual confirmation and are never executed autonomously by `MasterOrchestrator`.
+4. **Ollama & Model Prerequisites:** Ollama must be running locally on `127.0.0.1:11434`, and `qwen3.5:4b` / `qwen3-vl:8b` must be pulled separately from the desktop installer.
+5. **External Integrations Scope:** Live Web Search, Weather, Gmail MCP, and custom external MCP servers transmit relevant request parameters externally when configured and invoked.

@@ -1,0 +1,23 @@
+---
+title: "AI Model Management"
+description: "How N.O.V.A's ModelManager discovers, selects, and routes requests to local Ollama models."
+section: "user-guide"
+order: 9
+status: "approved"
+version: "Windows • v2.0"
+---
+
+AI model management in N.O.V.A is governed by **ModelManager**, which connects exclusively to your local Ollama service on `127.0.0.1:11434`.
+
+## Configured Model Roles
+
+| Role | Ollama Model Tag | Status |
+| :--- | :--- | :--- |
+| Default Text Model | `qwen3.5:4b` | Active via local Ollama |
+| Vision Model | `qwen3-vl:8b` | Active via `VisionAgent` (dedicated GPU recommended) |
+
+## Managing Models
+
+1. Install or remove models directly via Ollama (`ollama pull <model>`, `ollama rm <model>`, `ollama list`).
+2. N.O.V.A queries your local Ollama runtime to list available models and route conversation requests cleanly.
+3. Switching from `qwen3.5:4b` to a larger model like `qwen3-vl:8b` increases RAM/VRAM consumption and may introduce a cold-load delay while Ollama loads weights into memory.

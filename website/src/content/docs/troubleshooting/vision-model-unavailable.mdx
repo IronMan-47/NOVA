@@ -1,0 +1,23 @@
+---
+title: "Vision Model Unavailable"
+description: "Why qwen3-vl:8b vision analysis may fail or time out on CPU-constrained systems."
+section: "troubleshooting"
+order: 29
+status: "implemented"
+version: "Windows • v2.0"
+---
+
+<Callout type="info" title="Qwen3-VL 8B Resource Requirements">
+`Qwen3-VL 8B` is computationally intensive on CPU and can time out during multi-agent vision runs without sufficient RAM/VRAM or a dedicated GPU.
+</Callout>
+
+## Checklist
+
+1. Verify Ollama is running on `127.0.0.1:11434` (`ollama list`).
+2. Confirm `qwen3-vl:8b` is pulled:
+
+```powershell
+ollama pull qwen3-vl:8b
+```
+
+3. Check system RAM/VRAM availability — an 8B vision-language model requires substantially more memory than `qwen3.5:4b`, and integrated GPUs run slower than dedicated GPUs.

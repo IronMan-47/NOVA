@@ -1,0 +1,17 @@
+---
+title: "Repository Structure"
+description: "Separation between the N.O.V.A Electron desktop repository and the standalone website repository."
+section: "developer-documentation"
+order: 33
+status: "stable"
+version: "Windows"
+---
+
+N.O.V.A keeps its desktop application codebase and public website codebase decoupled:
+
+- **Desktop Application Repository:** Contains the Electron main process, React/TypeScript renderer, intelligence abstraction, perception services, voice runtime integration, and `electron-builder` configuration outputting to `release/` (including `release/win-unpacked/NOVA.exe`, `NOVA-Setup.exe`, and `NOVA-Portable.exe`).
+- **Website & Documentation Repository:** A standalone Next.js + TypeScript + Tailwind + MDX application. It retrieves release metadata dynamically from configured release hosting and does not introduce runtime dependencies into the desktop app.
+
+<Callout type="info" title="Do not commit desktop binaries to the website repo">
+Never copy large `.exe` builds from `release/` into the website repository. Publish binaries as release assets on GitHub Releases or an external release host.
+</Callout>

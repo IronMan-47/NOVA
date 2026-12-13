@@ -1,0 +1,20 @@
+---
+title: "Installation Issues"
+description: "Troubleshooting Windows installer (NOVA-Setup.exe) and portable executable (NOVA-Portable.exe) issues."
+section: "troubleshooting"
+order: 30
+status: "stable"
+version: "Windows"
+---
+
+## Common Checks
+
+1. **Verify File Integrity:** Compare your downloaded `NOVA-Setup.exe` or `NOVA-Portable.exe` against the published SHA-256 checksum on the [Download Center](/download):
+
+```powershell
+Get-FileHash .\NOVA-Setup.exe -Algorithm SHA256
+```
+
+2. **Use a Writable Folder for Portable Mode:** If running `NOVA-Portable.exe`, avoid read-only locations such as `Program Files` without administrator permissions.
+3. **Check Platform Compatibility:** N.O.V.A currently targets **Windows (64-bit)** desktop systems only.
+4. **Verify Release Source:** Only install builds downloaded from the verified release host configured on `/download`.

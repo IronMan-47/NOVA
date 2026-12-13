@@ -1,0 +1,17 @@
+---
+title: "Security Architecture"
+description: "Electron process separation, context-isolated IPC, fail-closed application closing, and DPAPI credential storage."
+section: "privacy-and-security"
+order: 19
+status: "approved"
+version: "Windows • v2.0"
+---
+
+N.O.V.A enforces strict desktop security boundaries across all five layers of its architecture, separating the **Renderer process** (React/TypeScript/Three.js UI) from the **Main process** (Node.js, Windows native perception, and `MasterOrchestrator`).
+
+## Security Controls
+
+- **Context-Isolated IPC:** Renderer code has zero direct Node.js or filesystem access; every IPC channel validates sender identity and request payloads before execution.
+- **Fail-Closed `applicationCloser`:** Process termination requires verified executable identity rather than fuzzy or partial name matching.
+- **Windows DPAPI `safeStorage`:** Local integration credentials and sensitive configuration are protected by Windows DPAPI encryption.
+- **Confirmation-Gated Mutations:** Gmail MCP operates in read-only mode by default, with email drafts and desktop mutations requiring explicit user confirmation.

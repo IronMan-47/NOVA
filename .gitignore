@@ -1,0 +1,64 @@
+﻿# Dependencies & Package Managers
+node_modules/
+**/node_modules/
+.pnp
+.pnp.*
+
+# Build & Packaging Outputs
+desktop/dist/
+desktop/dist-electron/
+desktop/release/
+desktop/build/*.exe
+desktop/build/*.zip
+website/.next/
+website/out/
+website/build/
+**/*.tsbuildinfo
+
+# Python Environments & Caches
+.venv/
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+
+# Local Models, Voice Runtimes & Audio Caches
+desktop/models/
+desktop/voices/
+desktop/voice-runtime/
+desktop/cache/
+**/*.onnx
+**/*.onnx.json
+**/*.wav
+**/*.mp3
+**/*.ogg
+**/*.webm
+**/*.m4a
+
+# Secrets, Credentials & Local User Data
+.env
+**/.env
+**/.env.local
+**/.env.*.local
+**/*.pem
+**/*.key
+**/*.cert
+**/*.bin
+**/*.sqlite
+**/*.db
+**/AppData/
+desktop/mcp_credentials.bin
+desktop/mcp_servers.json
+desktop/nova_settings.json
+desktop/aura_settings.json
+desktop/profile.json
+desktop/nova-widget-position.json
+desktop/aura-widget-position.json
+
+# Logs, Scratch & OS Files
+**/*.log
+**/scratch/
+**/temp/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,21 @@
+---
+title: "Perception Architecture"
+description: "Architecture of N.O.V.A's desktop perception and vision pipeline feeding VisionAgent and DesktopContextAgent."
+section: "developer-documentation"
+order: 39
+status: "approved"
+version: "Windows • v2.0"
+---
+
+N.O.V.A's perception pipeline captures and structures Windows desktop context before passing signals to `DesktopContextAgent`, `VisionAgent`, and `MasterOrchestrator`.
+
+## Perception Pipeline
+
+1. **User-Authorized Desktop Capture:** Acquires frame data in volatile memory via a single-use capture token without writing persistent screenshot files to disk.
+2. **Windows Context Extraction:**
+   - Active window awareness
+   - Windows OCR text extraction (`Windows.Media.Ocr`)
+   - Windows UI Automation context inspection
+   - Screen change detection
+   - Vision analysis via `Qwen3-VL 8B` on local Ollama (dedicated GPU recommended)
+3. **Specialist Integration:** `DesktopContextAgent` and `VisionAgent` consume perception outputs sequentially inside `MasterOrchestrator` with partial-result handling and request-scoped cancellation.

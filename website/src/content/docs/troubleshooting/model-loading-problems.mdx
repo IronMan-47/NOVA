@@ -1,0 +1,22 @@
+---
+title: "Model Loading Problems"
+description: "Diagnosing slow model startup, timeouts, or failures when Ollama loads weights into memory."
+section: "troubleshooting"
+order: 25
+status: "stable"
+version: "Windows • Ollama"
+---
+
+When Ollama loads a model for the first time (or swaps between `qwen3.5:4b` and `qwen3-vl:8b`), loading weights from disk into RAM/VRAM can take noticeable time.
+
+## Common Causes & Steps
+
+1. **Cold-Start Delay:** Wait for the initial load to complete before resubmitting requests repeatedly.
+2. **Insufficient Memory:** Larger models like `qwen3-vl:8b` require substantially more free RAM or GPU VRAM than `qwen3.5:4b`. Close heavy background apps and test with `qwen3.5:4b` first.
+3. **Verify Directly via Ollama:** Test whether Ollama itself can load the model in PowerShell:
+
+```powershell
+ollama run qwen3.5:4b "Hello"
+```
+
+If direct `ollama run` fails, inspect Ollama's local service logs before troubleshooting N.O.V.A.

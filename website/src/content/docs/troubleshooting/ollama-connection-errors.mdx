@@ -1,0 +1,33 @@
+---
+title: "Ollama Connection Errors"
+description: "Resolving errors when N.O.V.A cannot reach the local Ollama service."
+section: "troubleshooting"
+order: 23
+status: "stable"
+version: "Windows • Ollama"
+---
+
+If N.O.V.A reports that Ollama is unreachable or failed to connect:
+
+## 1. Check Whether Ollama Is Running
+
+Open PowerShell and run:
+
+```powershell
+ollama list
+```
+
+If this command fails with a connection refused error, the Ollama daemon is not running.
+
+## 2. Start Ollama on Windows
+
+- Launch **Ollama** from the Windows Start Menu (check for its tray icon), **or**
+- Start the server directly from a terminal:
+
+```powershell
+ollama serve
+```
+
+## 3. Retry Inside N.O.V.A
+
+Once `ollama list` returns cleanly without errors, refresh or re-run your prompt in N.O.V.A.

@@ -1,0 +1,28 @@
+---
+title: "Development Environment Setup"
+description: "Prerequisites for developing and testing N.O.V.A on Windows."
+section: "developer-documentation"
+order: 34
+status: "stable"
+version: "Windows"
+---
+
+## Desktop Development Prerequisites
+
+To work on the N.O.V.A Windows desktop application locally, ensure your Windows development environment includes:
+
+1. **Windows 10/11 (64-bit):** Required for native Windows screen capture, Windows OCR, and UI Automation APIs.
+2. **Node.js & TypeScript toolchain:** Required for Electron, React, and `electron-builder` packaging.
+3. **Ollama for Windows:** Installed and running locally with `qwen3.5:4b` and `qwen3-vl:8b`.
+4. **Voice Runtime Dependencies:** Local `faster-whisper` and Piper TTS runtimes as configured by the desktop repository.
+
+## Website Development Prerequisites
+
+To run this public website and documentation portal locally:
+
+```powershell
+npm install
+npm run dev
+```
+
+Copy `.env.example` to `.env.local` if you want to connect `NEXT_PUBLIC_GITHUB_OWNER` and `NEXT_PUBLIC_GITHUB_REPO` to a live GitHub Releases repository.

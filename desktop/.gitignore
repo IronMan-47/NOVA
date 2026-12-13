@@ -1,0 +1,67 @@
+# Dependencies
+node_modules/
+
+# Production and packaging builds
+dist/
+dist-electron/
+release/
+build/*.exe
+build/*.zip
+/main.cjs
+
+# Python environments and caches
+.venv/
+**/.venv/
+$VoiceHome/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Voice runtime weights, models, and audio recordings
+models/
+voices/
+voice-runtime/
+cache/
+verification/
+*.onnx
+*.onnx.json
+*.wav
+*.mp3
+*.ogg
+*.webm
+*.m4a
+
+# Secrets, environment configurations, and local user/AppData files
+.env
+.env.*
+*.env
+*.bin
+mcp_credentials.bin
+mcp_servers.json
+aura_settings.json
+nova_settings.json
+profile.json
+aura-widget-position.json
+nova-widget-position.json
+AppData/
+*.pem
+*.key
+*.cert
+
+# Logs, screenshots, databases, and temporary scratch files
+*.log
+*.png.tmp
+*.sqlite
+*.db
+*.whl
+screenshots/
+temp/
+scratch/
+test-temp-data/
+docs/OPENCODE_REVIEW_REPORT.md
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
