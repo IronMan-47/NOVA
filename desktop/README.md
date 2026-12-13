@@ -1,48 +1,50 @@
-# NOVA — Neural Orchestration and Virtual Assistant
+# N.O.V.A — Neural Orchestration and Virtual Assistant (`v2.0.0`)
 
-NOVA is a local-first Windows desktop AI assistant built with Electron, React, TypeScript, Three.js, Ollama, and an isolated Python speech runtime. It prioritizes privacy, transparent capability boundaries, local execution, and desktop workflow integration without requiring cloud accounts or sending personal telemetry.
+**N.O.V.A** is a local-first Windows desktop AI assistant built with Electron, React, TypeScript, Three.js, local Ollama inference, and an isolated Python speech runtime. It combines contextual desktop perception, deterministic multi-agent orchestration, and a 3D orbital interface without requiring cloud accounts or sending personal telemetry.
+
+> 🌐 **Official Website & Download Portal:** [https://nova-one-bay.vercel.app](https://nova-one-bay.vercel.app)
 
 ---
 
-## Product Overview
+## Core Capabilities
 
-- **3D Interactive Core:** Renders the supplied animated NOVA 3D asset (`src/assets/nova-orb.glb` with embedded `NOVA_OrbitalCycle`) via Three.js `GLTFLoader`, synced across the fullscreen Assistant hero, compact HUD, onboarding wizard, and circular floating desktop companion.
-- **First-Launch Local Setup Wizard:** Cleanly registers a local profile on the current Windows user account, verifies local Ollama availability (`127.0.0.1:11434/api/version`), checks exact installed models (`127.0.0.1:11434/api/tags`), and lets users copy pull commands or confirm downloads inside the app.
-- **Multi-Surface Workspace:** Supports circular Compact Floating Orb & expandable HUD capsule widget (draggable, corner-dockable, click-through outside the orb, quick prompt & local voice dictation), Compact HUD (`Ctrl+Shift+Space`), and Fullscreen Cockpit (`Assistant`, `Sessions`, `Profile`, `Integrations`, `Diagnostics`, `Settings`).
-- **Local Orchestration & Perception:** Integrates `ModelManager` (`OllamaEngine` & `OpenAICompatibleEngine`), Windows perception (`PerceptionService`, WinRT OCR, UI Automation, screen diff, `VisionAnalysisService` with `qwen3-vl:8b`), `MasterOrchestrator` (`IntentClassifier`, `TaskPlanner`, `SequentialPlanExecutor`, specialist agents, `ResponseSynthesizer`), safe Windows app launching/closing (`WM_CLOSE` only), Gmail MCP (read & confirmed draft only), Open-Meteo weather, live search grounding (optional keys stored via Electron DPAPI `safeStorage`), and local voice (`faster-whisper` STT EN/HI/Auto + Piper TTS).
+- **3D Interactive Core:** Renders the animated N.O.V.A orbital GLB model (`src/assets/nova-orb.glb`) through Three.js `GLTFLoader`, synchronized across the fullscreen Assistant workspace, compact HUD, onboarding wizard, and circular floating desktop companion.
+- **First-Launch Local Setup Wizard:** Registers a local profile tied to the current Windows account, verifies local Ollama health (`127.0.0.1:11434/api/version`), checks exact installed models (`127.0.0.1:11434/api/tags`), and guides missing model pulls cleanly inside the app.
+- **Multi-Surface Workspace:** Switches seamlessly between the Compact Floating Orb, expandable HUD capsule (draggable, corner-dockable, push-to-talk dictation), Compact Split Mode (`Ctrl+Shift+Space`), and Fullscreen Workspace (`Assistant`, `Sessions`, `Profile`, `Integrations`, `Diagnostics`, `Settings`).
+- **Bounded Orchestration & Vision:** Connects `ModelManager` (`OllamaEngine` & `OpenAICompatibleEngine`), user-authorized screen perception (WinRT OCR, UI Automation, screen diff, `qwen3-vl:8b`), `MasterOrchestrator` (`IntentClassifier`, `TaskPlanner`, `SequentialPlanExecutor`, specialist agents, `ResponseSynthesizer`), safe Windows app launch/close (`WM_CLOSE` only), Gmail MCP (read-only queries & confirmation-gated drafts), Open-Meteo weather, live search grounding (keys encrypted via Windows DPAPI `safeStorage`), and local voice I/O (`faster-whisper` EN/HI/Auto STT + `Piper` TTS).
 
 ---
 
 ## Architecture Overview
 
 ```text
-NOVA/
-├── electron/                  # Electron main process, window manager, IPC & local engines
-│   ├── main.ts                # Sandboxed BrowserWindow, IPC validation & service lifecycle
-│   ├── preload.ts             # Typed contextBridge API surface
-│   ├── onboardingManager.ts   # First-launch registration state & AURA migration detection
-│   ├── appPaths.ts            # Non-destructive AURA -> NOVA data preservation helpers
-│   ├── intelligence/          # ModelManager, CapabilityRegistry, OllamaEngine, OpenAICompatibleEngine
-│   ├── orchestrator/          # MasterOrchestrator, IntentClassifier, TaskPlanner, SequentialPlanExecutor, Agents, ResponseSynthesizer
+desktop/
+├── electron/                  # Sandboxed main process, IPC validation & local services
+│   ├── main.ts                # Window manager, security headers & service lifecycle
+│   ├── preload.ts             # Typed contextBridge API boundary
+│   ├── onboardingManager.ts   # First-launch registration & legacy data preservation
+│   ├── appPaths.ts            # Local user-data resolution & non-destructive migration
+│   ├── intelligence/          # ModelManager, CapabilityRegistry, Ollama & OpenAI-compatible engines
+│   ├── orchestrator/          # MasterOrchestrator, IntentClassifier, TaskPlanner, Agents & Synthesizer
 │   ├── perception/            # Screen capture, Windows OCR/UIA helpers, live viewer & vision service
-│   ├── mcp/                   # MCP client host, server registry & Electron safeStorage credentials
-│   ├── voiceRuntimeManager.ts # Spawns and manages stdio Python voice worker
-│   └── voiceWorker.py         # Local Piper TTS & faster-whisper STT worker
+│   ├── mcp/                   # MCP client host, server registry & DPAPI credential vault
+│   ├── voiceRuntimeManager.ts # Stdio lifecycle manager for Python speech worker
+│   └── voiceWorker.py         # Isolated Piper TTS & faster-whisper STT runtime
 ├── src/
-│   ├── assets/nova-orb.glb    # Supplied NOVA animated 3D GLB model
+│   ├── assets/nova-orb.glb    # N.O.V.A animated 3D GLB model
 │   ├── components/
-│   │   ├── orb/               # NovaOrb3D, shared novaGlbLoader cache & fallback renderer
-│   │   ├── onboarding/        # 6-step First-Launch Onboarding Wizard
-│   │   ├── widget/            # Translucent floating desktop widget
-│   │   ├── compact/           # Compact HUD panel
+│   │   ├── orb/               # NovaOrb3D, shared GLB loader cache & WebGL fallback
+│   │   ├── onboarding/        # Local setup & Ollama readiness wizard
+│   │   ├── widget/            # Translucent floating desktop companion
+│   │   ├── compact/           # Compact HUD view
 │   │   ├── fullscreen/        # Assistant, Sessions, Profile, Integrations, Diagnostics, Settings
 │   │   └── chat/              # ChatHistory, ChatMessage, ChatInput, OrchestrationActivity
 │   ├── services/              # ChatService, ConversationManager, PersonalContextService, VoiceService, ThemeService
 │   └── types/                 # Shared TypeScript contracts
 ├── voice-worker/
-│   └── requirements.txt       # Python runtime dependencies (faster-whisper, piper-tts, numpy)
-├── scripts/                   # Vite/esbuild build helpers, icon generator & voice runtime setup
-└── tests/                     # Vitest automated verification suite
+│   └── requirements.txt       # Python runtime packages (faster-whisper, piper-tts, numpy)
+├── scripts/                   # Vite/esbuild build tools & voice runtime setup helpers
+└── tests/                     # Automated Vitest verification suite
 ```
 
 ---
@@ -50,37 +52,38 @@ NOVA/
 ## Technology Stack
 
 - **Desktop & Security:** Electron 45 (`contextIsolation: true`, `sandbox: true`, `nodeIntegration: false`)
-- **Frontend & 3D:** React 19, TypeScript, Vite 8, Three.js (`GLTFLoader`)
+- **UI & 3D Graphics:** React 19, TypeScript, Vite 8, Three.js (`GLTFLoader`)
 - **Local AI Inference:** Ollama (`http://127.0.0.1:11434`), OpenAI-compatible local servers (`llama.cpp`, `vLLM`, `LM Studio`)
-- **Voice Runtime:** Python 3.11+ subprocess via JSON stdio (`faster-whisper` small INT8 CPU + `piper-tts` `en_US-lessac-medium`)
-- **Testing & Packaging:** Vitest, TypeScript (`tsc --noEmit`), `esbuild`, `electron-builder` (NSIS + Portable x64)
+- **Voice Runtime:** Python 3.11+ JSON-stdio subprocess (`faster-whisper` small INT8 CPU + `piper-tts` `en_US-lessac-medium`)
+- **Verification & Packaging:** Vitest, TypeScript (`tsc --noEmit`), `esbuild`, `electron-builder` (Windows x64 NSIS & Portable)
 
 ---
 
-## Prerequisites
+## System Requirements & Prerequisites
 
-1. **Windows 10 or Windows 11 (64-bit)** (Windows helpers use PowerShell, DWM/desktopCapturer, WinRT OCR, and `WM_CLOSE`).
-2. **Node.js 20+** and **npm**.
-3. **Python 3.11 or 3.12 (64-bit)** for local speech-to-text and text-to-speech.
-4. **Ollama for Windows:** [https://ollama.com/download/windows](https://ollama.com/download/windows)
+| Specification | Minimum (Text Chat & Control) | Recommended (Vision, Agents & Voice) |
+| :--- | :--- | :--- |
+| **Operating System** | Windows 10 (64-bit, Build 19041+) / Windows 11 | Windows 11 (64-bit x64) |
+| **System Memory (RAM)** | **8 GB RAM** | **16 GB+ RAM** |
+| **Processor / GPU** | 64-bit Quad-Core CPU (AVX2) | Multi-core CPU + optional **6–8 GB+ NVIDIA VRAM** |
+| **Disk Space** | **6 GB free SSD** | **15 GB+ free NVMe/SSD** |
+| **Local Runtime** | [Ollama for Windows](https://ollama.com/download/windows) (`127.0.0.1:11434`), Node.js 20+, Python 3.11+ | Same + Windows Microphone for voice STT |
 
-### Required & Optional Local Ollama Models
+### Local Ollama Models
 
-Model weights are downloaded locally via Ollama and are never committed to Git:
+Model weights are pulled locally via Ollama and are never committed to Git or bundled inside installers:
 
 ```powershell
-# Required default text & chat model
+# Required default reasoning model (~3.4 GB)
 ollama pull qwen3.5:4b
 
-# Optional vision intelligence model (for desktop screenshot & UI analysis)
+# Optional vision & screen analysis model (~6.0 GB)
 ollama pull qwen3-vl:8b
 ```
 
 ---
 
 ## Developer Setup (Clean Source Checkout)
-
-> Note: This workflow is for developers running or building NOVA from source. End users receive pre-built Windows installers separately.
 
 1. **Install Node.js dependencies:**
    ```powershell
@@ -92,51 +95,49 @@ ollama pull qwen3-vl:8b
    python -m venv voice-worker\.venv
    .\voice-worker\.venv\Scripts\pip.exe install -r voice-worker\requirements.txt
    ```
-   *(Optional full setup script that also downloads the Piper ONNX voice & `faster-whisper` small model cache into `%LOCALAPPDATA%\NOVA\voice-runtime`: run `.\scripts\setup-voice-runtime.ps1`.)*
+   *(Optional full voice model bootstrap into `%LOCALAPPDATA%\NOVA\voice-runtime`: run `.\scripts\setup-voice-runtime.ps1`.)*
 
 3. **Verify Ollama is running locally (`http://127.0.0.1:11434`):**
    ```powershell
    ollama list
    ```
 
-4. **Launch NOVA in development mode (Vite HMR + compiled Electron main/preload):**
+4. **Launch in development mode:**
    ```powershell
    npm start
    ```
-   *(Alias: `npm run dev`.)*
 
 ---
 
-## Testing, Build & Packaging Commands
+## Verification, Build & Packaging
 
 ```powershell
-# TypeScript static validation
+# TypeScript validation
 npm run typecheck
 
-# Full automated Vitest suite
+# Full automated test suite
 npm test
 
-# Production frontend + Electron main/preload build (outputs to dist/ and dist-electron/)
+# Production Vite + Electron build (outputs to dist/ and dist-electron/)
 npm run build
 
-# Build Windows NSIS Setup & Portable executables locally into release/ (gitignored)
+# Build Windows NSIS Setup & Portable executables into release/ (gitignored)
 npm run package
 ```
 
 ---
 
-## Security & Privacy Architecture
+## Security & Privacy Boundaries
 
-- **Renderer Isolation:** Electron runs with `contextIsolation: true`, `sandbox: true`, `nodeIntegration: false`, strict CSP (`default-src 'self'`), and schema-validated IPC in `electron/validation.ts`.
-- **Loopback-Only AI Boundary:** Local Ollama requests are enforced strictly on loopback addresses (`127.0.0.1`, `localhost`, `[::1]`).
-- **Explicit Capture & Microphone Consent:** Screen capture requires explicit user confirmation and uses ephemeral in-memory single-use tokens (`cap-*`); no continuous screen or microphone recording occurs.
-- **Local-First User Data:** User profiles (`%LOCALAPPDATA%\NOVA\profile.json`), settings, conversations (`localStorage`), and encrypted API/OAuth tokens (Electron DPAPI `safeStorage`) stay strictly on the user's machine. Legacy `%LOCALAPPDATA%\AURA\` user data is preserved non-destructively on upgrades without shipping developer profile data in the repository.
+- **Sandboxed Renderer Isolation:** Context isolation enabled, Node integration disabled, strict CSP (`default-src 'self'`), and Zod/schema validation on all IPC channels (`electron/validation.ts`).
+- **Loopback AI Boundary:** Local Ollama requests are enforced strictly on loopback addresses (`127.0.0.1`, `localhost`, `[::1]`).
+- **Explicit Capture & Mic Consent:** Screen capture uses ephemeral single-use tokens (`cap-*`) only upon explicit user action; no silent background screen or audio capture occurs.
+- **Local Data & DPAPI Encryption:** User profiles (`%LOCALAPPDATA%\NOVA\profile.json`), conversation storage, and optional API/OAuth credentials (encrypted via Electron DPAPI `safeStorage`) remain strictly on your device.
 
 ---
 
-## Current Development Status & Known Limitations
+## Support & Headquarters
 
-- **Milestone Scope:** M1–M3.5 are completed and approved; M3.6 (First-Launch Onboarding, NOVA Rebrand, Three.js `nova-orb.glb` Rendering, Floating Widget & Diagnostics/Integrations UI refinements) is implemented and packaged locally, with independent final M3.6 review and interactive GUI verification pending.
-- **Platform Support:** Windows-only for desktop application control, WinRT OCR, UI Automation, and PowerShell setup scripts.
-- **Packaging & Release Status:** This repository contains source code only; binaries in `release/` are excluded via `.gitignore` and public installer distribution is outside source repository setup.
-- **Bundle Note:** Three.js + `GLTFLoader` increases the main renderer bundle (`dist/assets/`) above Vite's 500 kB advisory warning threshold.
+- **Engineering Headquarters:** Bhopal, Madhya Pradesh, India (`Mon–Sat, 10:00–19:00 IST`)
+- **Email:** [iron10man20@gmail.com](mailto:iron10man20@gmail.com)
+- **Known Scope Notes:** Desktop control, WinRT OCR, and UI Automation target Windows x64; code-execution automation is disabled in `v2.0.0` releases; Three.js + `GLTFLoader` splits into its own vendor chunk alongside the UI bundle.
